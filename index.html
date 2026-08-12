@@ -232,23 +232,51 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink-900)}
 
 /* Burger */
-.burger{display:none;width:42px;height:42px;place-items:center;border:1px solid var(--line);border-radius:50%}
-.burger span{display:block;width:17px;height:1.5px;background:var(--cream);transition:transform .4s var(--ease),opacity .3s}
+.burger{display:none;width:44px;height:44px;place-items:center;border-radius:50%;
+  border:1px solid rgba(223,183,108,.4);background:rgba(223,183,108,.08)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--cream);transition:transform .4s var(--ease),opacity .3s}
 .burger span+span{margin-top:4px}
 .nav.is-open .burger span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
 .nav.is-open .burger span:nth-child(2){opacity:0}
 .nav.is-open .burger span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 
 @media (max-width:900px){
-  .burger{display:grid}
+  /* Platz schaffen: das Facebook-Symbol steht ohnehin im Footer,
+     der Untertitel der Marke ist auf dem Handy verzichtbar. */
+  .nav__fb{display:none}
+  .nav{gap:.6rem}
+  .nav__side{gap:.55rem}
+  .nav__brand{min-width:0;flex:0 1 auto;overflow:hidden}
+  .nav__word b{font-size:var(--t-base)}
+  .lang button{padding:.4rem .52rem;letter-spacing:.06em}
+
+  .burger{display:grid;flex:none}
+
+  /* Das Menü liegt jetzt über der Seite, nicht dahinter.
+     Marke und Bedienelemente bleiben durch z-index:2 klickbar. */
+  .nav__brand,.nav__side{position:relative;z-index:2}
   .nav__links{
-    position:fixed;inset:0;z-index:-1;
-    flex-direction:column;justify-content:center;gap:1.6rem;
-    background:rgba(6,6,10,.97);backdrop-filter:blur(24px);
-    opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;
+    position:fixed;inset:0;z-index:1;
+    flex-direction:column;justify-content:center;gap:1.35rem;
+    padding:5.5rem var(--pad-x) calc(2rem + env(safe-area-inset-bottom));
+    overflow-y:auto;overscroll-behavior:contain;
+    background:rgba(6,6,10,.985);
+    backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    opacity:0;visibility:hidden;
+    transition:opacity .4s var(--ease),visibility .4s;
   }
-  .nav__links a{font-family:var(--f-display);font-size:var(--t-xl);color:var(--cream)}
+  .nav__links a{font-family:var(--f-display);font-size:var(--t-xl);color:var(--cream);padding-block:.15rem}
+  .nav__links a::after{display:none}
   .nav.is-open .nav__links{opacity:1;visibility:visible}
+
+  /* Die Sticky-Leiste würde sonst über dem offenen Menü liegen. */
+  .nav.is-open ~ .sticky,
+  body.is-locked .sticky{transform:translateY(110%)}
+}
+
+@media (max-width:400px){
+  .nav__word span{display:none}
+  .nav__mark{width:36px}
 }
 
 /* ============================================================
@@ -756,12 +784,33 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 }
 .ba__switch b{color:var(--gold);font-weight:700;transition:color .5s var(--ease)}
 .ba:hover .ba__switch,.ba.is-revealed .ba__switch{border-color:rgba(223,183,108,.5);color:var(--cream)}
+/* Der aktive Zustand wandert mit: erst leuchtet "Skizze", dann "Wandbild". */
+.ba .ba__switch span[data-i18n]{color:var(--faint);transition:color .5s var(--ease)}
+.ba.is-revealed .ba__switch b{color:var(--faint)}
+.ba.is-revealed .ba__switch span[data-i18n]{color:var(--gold)}
 .ba__hint{
   position:absolute;right:clamp(.8rem,1.8vw,1.1rem);top:clamp(.8rem,1.8vw,1.1rem);z-index:3;
   font-size:var(--t-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
   opacity:.75;transition:opacity .5s var(--ease);
 }
 .ba:hover .ba__hint,.ba.is-revealed .ba__hint{opacity:0}
+
+/* --- Wechselkacheln: mehrere Bilder in einer Kachel --- */
+.cell--rot img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .9s var(--ease),transform .9s var(--ease);
+}
+.cell--rot img.is-on{opacity:1}
+.cell--rot:hover img.is-on{transform:scale(1.05)}
+.cell__count{
+  position:absolute;top:clamp(.8rem,1.8vw,1.1rem);right:clamp(.8rem,1.8vw,1.1rem);z-index:3;
+  display:flex;gap:4px;
+}
+.cell__count i{
+  width:6px;height:6px;border-radius:50%;display:block;
+  background:rgba(247,242,232,.32);transition:background .4s var(--ease),transform .4s var(--ease);
+}
+.cell__count i.is-on{background:var(--gold);transform:scale(1.35)}
 
 /* --- Kachel 2: Waage-Plakette --- */
 .plaque{
@@ -849,27 +898,26 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 @media (min-width:720px){.classics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .flavor{
   position:relative;overflow:hidden;
-  padding:clamp(1.1rem,2.4vw,1.6rem);
   border-radius:16px;border:1px solid var(--line-soft);
   background:var(--ink-700);
+  aspect-ratio:4/5;
+  display:flex;flex-direction:column;justify-content:flex-end;
   transition:border-color .5s var(--ease),transform .5s var(--ease);
-  isolation:isolate;
 }
-.flavor::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:var(--swatch);opacity:.16;
-  transition:opacity .6s var(--ease),transform .8s var(--ease);
-  transform:scale(1);
+.flavor img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .9s var(--ease);
 }
-.flavor:hover{border-color:rgba(223,183,108,.45);transform:translateY(-4px)}
-.flavor:hover::before{opacity:.34;transform:scale(1.12)}
-.flavor__dot{
-  width:34px;height:34px;border-radius:50%;margin-bottom:.9rem;
-  background:var(--swatch);
-  box-shadow:0 0 0 1px rgba(247,242,232,.18),0 6px 18px -6px var(--swatch);
+.flavor__veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(6,6,10,.15) 0%,rgba(6,6,10,.35) 42%,rgba(6,6,10,.92) 100%);
+  transition:background .5s var(--ease);
 }
+.flavor__body{position:relative;padding:clamp(1rem,2.2vw,1.4rem)}
+.flavor:hover{border-color:rgba(223,183,108,.5);transform:translateY(-4px)}
+.flavor:hover img{transform:scale(1.06)}
 .flavor h3{font-family:var(--f-display);font-size:var(--t-lg);font-weight:500;letter-spacing:-.01em;margin-bottom:.4rem}
-.flavor p{font-size:var(--t-sm);color:var(--muted);line-height:1.6;margin-bottom:.9rem}
+.flavor p{font-size:var(--t-sm);color:rgba(247,242,232,.82);line-height:1.55;margin-bottom:.85rem}
 .flavor__all{
   display:inline-block;padding:.28rem .6rem;border-radius:999px;
   border:1px solid var(--line);
@@ -894,12 +942,12 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   isolation:isolate;
 }
 .exotic::before{
-  content:"";position:absolute;inset:0;z-index:-2;background:var(--swatch);opacity:.22;
+  content:"";position:absolute;inset:0;z-index:-2;background:var(--swatch);opacity:.2;
   transition:opacity .6s var(--ease);
 }
 .exotic:hover::before{opacity:.4}
-.exotic img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform .9s var(--ease),opacity .6s var(--ease)}
-.exotic:hover img{transform:scale(1.06);opacity:.7}
+.exotic img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.78;transition:transform .9s var(--ease),opacity .6s var(--ease)}
+.exotic:hover img{transform:scale(1.06);opacity:.9}
 .exotic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(6,6,10,.88))}
 .exotic b{display:block;font-family:var(--f-display);font-size:var(--t-lg);font-weight:500;letter-spacing:-.01em}
 .exotic span{display:block;margin-top:.3rem;font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
@@ -1386,9 +1434,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
    weit außerhalb des Sichtfelds liegen. contain-intrinsic-size
    gibt ihm dabei eine Platzhalterhöhe, damit die Scrollleiste
    nicht springt. */
-.story,.reviews,.friday,.sorten,.prices,.atelier,.contact,.map,.footer{
+.map{
   content-visibility:auto;
-  contain-intrinsic-size:auto 800px;
+  contain-intrinsic-size:auto 420px;
 }
 
 /* ============================================================
@@ -1550,19 +1598,19 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     <!-- Rechte Spalte: Bento -->
     <div class="bento">
       <figure class="tile tile--hero tile--family" data-anim="tile">
-        <img src="assets/family-window.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/family-window.webp" alt="" loading="lazy" decoding="async" srcset="assets/family-window-sm.webp 480w, assets/family-window.webp 1400w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <span class="tile__frame" aria-hidden="true"></span>
         <figcaption data-i18n="story.cap1">Familie zuerst – Josip im eigenen Lokal</figcaption>
       </figure>
 
       <figure class="tile tile--half" data-anim="tile">
-        <img src="assets/owner-mascot.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/owner-mascot.webp" alt="" loading="lazy" decoding="async" srcset="assets/owner-mascot-sm.webp 480w, assets/owner-mascot.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <span class="tile__frame" aria-hidden="true"></span>
         <figcaption data-i18n="story.cap2">Vor der Tür in Feldbach</figcaption>
       </figure>
 
       <figure class="tile tile--half" data-anim="tile">
-        <img src="assets/shopfront-day.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/shopfront-day.webp" alt="" loading="lazy" decoding="async" srcset="assets/shopfront-day-sm.webp 480w, assets/shopfront-day.webp 720w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <span class="tile__frame" aria-hidden="true"></span>
         <figcaption data-i18n="story.cap3">Gäste an der Grazer Straße</figcaption>
       </figure>
@@ -1734,9 +1782,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
     <figure class="friday__figure gilt" data-anim="clear">
       <div class="slider" id="fridaySlider">
-        <img src="assets/friday-torte.webp"    alt="" fetchpriority="high" decoding="async">
-        <img src="assets/friday-macarons.webp" alt="" loading="lazy" decoding="async">
-        <img src="assets/friday-cupcakes.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/friday-torte.webp"    alt="" fetchpriority="high" decoding="async" srcset="assets/friday-torte-sm.webp 480w, assets/friday-torte.webp 900w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/friday-macarons.webp" alt="" loading="lazy" decoding="async" srcset="assets/friday-macarons-sm.webp 480w, assets/friday-macarons.webp 900w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/friday-cupcakes.webp" alt="" loading="lazy" decoding="async" srcset="assets/friday-cupcakes-sm.webp 480w, assets/friday-cupcakes.webp 900w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <div class="slider__dots" id="fridayDots" role="tablist" aria-label="Bildauswahl"></div>
       </div>
       <figcaption class="friday__stamp">
@@ -1778,46 +1826,64 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     <h3 class="eyebrow" style="margin-bottom:1.2rem" data-i18n="flavors.classicsTitle">Immer in der Vitrine</h3>
     <div class="classics">
 
-      <article class="flavor" style="--swatch:#3a3a42" data-anim="cell">
-        <span class="flavor__dot" aria-hidden="true"></span>
-        <h3 data-i18n="flavors.c1.name">Oreo</h3>
-        <p data-i18n="flavors.c1.desc">Kekse in Sahne gebrochen, mit ganzen Keksen dekoriert.</p>
-        <span class="flavor__all">A, C, F, G</span>
+      <article class="flavor" data-anim="cell">
+        <img src="assets/flavor-dejavu.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-dejavu-sm.webp 480w, assets/flavor-dejavu.webp 820w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <span class="flavor__veil" aria-hidden="true"></span>
+        <div class="flavor__body">
+          <h3 data-i18n="flavors.c1.name">Déjà Vu</h3>
+          <p data-i18n="flavors.c1.desc">Sauerkirsche mit ganzen Früchten. Die Hausmarke, nach der wir benannt sind.</p>
+          <span class="flavor__all">F, G</span>
+        </div>
       </article>
 
-      <article class="flavor" style="--swatch:#b8763f" data-anim="cell">
-        <span class="flavor__dot" aria-hidden="true"></span>
-        <h3 data-i18n="flavors.c2.name">Kinder Bueno</h3>
-        <p data-i18n="flavors.c2.desc">Milchcreme mit Haselnuss und knuspriger Waffel.</p>
-        <span class="flavor__all">A, C, G, H</span>
+      <article class="flavor" data-anim="cell">
+        <img src="assets/flavor-kinderbueno.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-kinderbueno-sm.webp 480w, assets/flavor-kinderbueno.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <span class="flavor__veil" aria-hidden="true"></span>
+        <div class="flavor__body">
+          <h3 data-i18n="flavors.c2.name">Kinder Bueno</h3>
+          <p data-i18n="flavors.c2.desc">Milchcreme mit Haselnuss, dunkler und weißer Schokolade.</p>
+          <span class="flavor__all">A, C, F, G</span>
+        </div>
       </article>
 
-      <article class="flavor" style="--swatch:#7a4a22" data-anim="cell">
-        <span class="flavor__dot" aria-hidden="true"></span>
-        <h3 data-i18n="flavors.c3.name">Ferrero Rocher</h3>
-        <p data-i18n="flavors.c3.desc">Dunkle Schokolade, Haselnuss und Krokant im Wechsel.</p>
-        <span class="flavor__all">A, C, G, H</span>
+      <article class="flavor" data-anim="cell">
+        <img src="assets/flavor-haselnuss.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-haselnuss-sm.webp 480w, assets/flavor-haselnuss.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <span class="flavor__veil" aria-hidden="true"></span>
+        <div class="flavor__body">
+          <h3 data-i18n="flavors.c3.name">Haselnuss</h3>
+          <p data-i18n="flavors.c3.desc">Ganze Nüsse, langsam geröstet und frisch gemahlen.</p>
+          <span class="flavor__all">G, H</span>
+        </div>
       </article>
 
-      <article class="flavor" style="--swatch:#efe6d5" data-anim="cell">
-        <span class="flavor__dot" aria-hidden="true"></span>
-        <h3 data-i18n="flavors.c4.name">Raffaello</h3>
-        <p data-i18n="flavors.c4.desc">Kokos und Mandel, hell und ausgesprochen cremig.</p>
-        <span class="flavor__all">C, G, H</span>
+      <article class="flavor" data-anim="cell">
+        <img src="assets/flavor-stracciatella.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-stracciatella-sm.webp 480w, assets/flavor-stracciatella.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <span class="flavor__veil" aria-hidden="true"></span>
+        <div class="flavor__body">
+          <h3 data-i18n="flavors.c4.name">Stracciatella</h3>
+          <p data-i18n="flavors.c4.desc">Sahne mit warmer Schokolade, direkt in der Wanne gebrochen.</p>
+          <span class="flavor__all">F, G</span>
+        </div>
       </article>
 
-      <article class="flavor" style="--swatch:#c9a06a" data-anim="cell">
-        <span class="flavor__dot" aria-hidden="true"></span>
-        <h3 data-i18n="flavors.c5.name">Haselnuss</h3>
-        <p data-i18n="flavors.c5.desc">Ganze Nüsse, langsam geröstet und frisch gemahlen.</p>
-        <span class="flavor__all">G, H</span>
+      <article class="flavor" data-anim="cell">
+        <img src="assets/flavor-oreo.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-oreo-sm.webp 480w, assets/flavor-oreo.webp 950w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <span class="flavor__veil" aria-hidden="true"></span>
+        <div class="flavor__body">
+          <h3 data-i18n="flavors.c5.name">Oreo</h3>
+          <p data-i18n="flavors.c5.desc">Kekse in Sahne gebrochen, mit ganzen Keksen dekoriert.</p>
+          <span class="flavor__all">A, C, F, G</span>
+        </div>
       </article>
 
-      <article class="flavor" style="--swatch:#93a25b" data-anim="cell">
-        <span class="flavor__dot" aria-hidden="true"></span>
-        <h3 data-i18n="flavors.c6.name">Pistazie</h3>
-        <p data-i18n="flavors.c6.desc">Echte Pistazie, ohne Farbstoff. Deshalb blass und deshalb gut.</p>
-        <span class="flavor__all">G, H</span>
+      <article class="flavor" data-anim="cell">
+        <img src="assets/flavor-matcha.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-matcha-sm.webp 480w, assets/flavor-matcha.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <span class="flavor__veil" aria-hidden="true"></span>
+        <div class="flavor__body">
+          <h3 data-i18n="flavors.c6.name">Matcha Zen</h3>
+          <p data-i18n="flavors.c6.desc">Japanischer Grüntee, mild und cremig statt bitter.</p>
+          <span class="flavor__all">G</span>
+        </div>
       </article>
 
     </div>
@@ -1826,24 +1892,26 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     <h3 class="eyebrow" style="margin-bottom:1.2rem" data-i18n="flavors.exoticsTitle">Heute im Wechsel</h3>
     <div class="exotics">
 
+      <article class="exotic" style="--swatch:#4a9d7a" data-anim="cell">
+        <img src="assets/flavor-schokomint.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-schokomint-sm.webp 480w, assets/flavor-schokomint.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <b data-i18n="flavors.e1.name">Schoko-Minze</b>
+        <span data-i18n="flavors.e1.desc">Frisch und dunkel zugleich</span>
+      </article>
+
       <article class="exotic" style="--swatch:#d91b5c" data-anim="cell">
-        <img src="assets/flavor-drachenfrucht.webp" alt="" loading="lazy" decoding="async">
-        <b data-i18n="flavors.e1.name">Drachenfrucht</b>
-        <span data-i18n="flavors.e1.desc">Sorbet ohne Milch</span>
+        <img src="assets/flavor-drachenfrucht.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-drachenfrucht-sm.webp 480w, assets/flavor-drachenfrucht.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <b data-i18n="flavors.e2.name">Drachenfrucht</b>
+        <span data-i18n="flavors.e2.desc">Sorbet ohne Milch</span>
       </article>
 
-      <article class="exotic" style="--swatch:#a9762f" data-anim="cell">
-        <b data-i18n="flavors.e2.name">Toffifee</b>
-        <span data-i18n="flavors.e2.desc">Karamell und Nuss</span>
-      </article>
-
-      <article class="exotic" style="--swatch:#f1e5ac" data-anim="cell">
-        <b data-i18n="flavors.e3.name">Weiße Schokolade</b>
-        <span data-i18n="flavors.e3.desc">Sanft und sehr süß</span>
+      <article class="exotic" style="--swatch:#93a25b" data-anim="cell">
+        <img src="assets/flavor-pistazie.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-pistazie-sm.webp 480w, assets/flavor-pistazie.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <b data-i18n="flavors.e3.name">Pistazie & Schokolade</b>
+        <span data-i18n="flavors.e3.desc">Ohne Farbstoff, deshalb blass</span>
       </article>
 
       <article class="exotic" style="--swatch:#4bb8e0" data-anim="cell">
-        <img src="assets/flavor-blue-smarties.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/flavor-blue-smarties.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-blue-smarties-sm.webp 480w, assets/flavor-blue-smarties.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <b data-i18n="flavors.e4.name">Schlumpfeis</b>
         <span data-i18n="flavors.e4.desc">Der Liebling der Kinder</span>
       </article>
@@ -1956,15 +2024,15 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       <!-- Kachel 1 — Vorher/Nachher: Skizze wird Wandbild -->
       <figure class="cell cell--ba ba" id="baTile" tabindex="0" role="button" aria-pressed="false" data-anim="cell"
         data-cat="ambiente" data-lb="assets/mural-wide.webp" data-lb-cap="atelier.cap1" data-lb-all="">
-        <img class="ba__before" src="assets/mural-artist.webp" alt="" loading="lazy" decoding="async">
-        <img class="ba__after"  src="assets/mural-wide.webp"   alt="" loading="lazy" decoding="async">
+        <img class="ba__before" src="assets/mural-artist.webp" alt="" loading="lazy" decoding="async" srcset="assets/mural-artist-sm.webp 480w, assets/mural-artist.webp 1500w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img class="ba__after"  src="assets/mural-wide.webp"   alt="" loading="lazy" decoding="async" srcset="assets/mural-wide-sm.webp 480w, assets/mural-wide.webp 1500w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="ba__switch">
           <b data-i18n="atelier.baBefore">Skizze</b>
           <span aria-hidden="true">→</span>
           <span data-i18n="atelier.baAfter">Wandbild</span>
         </span>
-        <span class="ba__hint" data-i18n="atelier.baHint">Zeigen</span>
+        <span class="ba__hint" data-i18n="atelier.baHint">Antippen zum Wechseln</span>
         <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap1">Handgemalt, von der ersten Linie an</figcaption>
       </figure>
@@ -1972,7 +2040,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       <!-- Kachel 2 — Oreo auf der Waage -->
       <figure class="cell cell--oreo" tabindex="0" role="button" data-anim="cell"
         data-cat="eis" data-lb="assets/oreo-block.webp" data-lb-cap="atelier.cap2" data-lb-all="A, C, F, G">
-        <img src="assets/oreo-block.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/oreo-block.webp" alt="" loading="lazy" decoding="async" srcset="assets/oreo-block-sm.webp 480w, assets/oreo-block.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="plaque">
           <b data-i18n="atelier.badgeWeight">6,75 kg</b>
@@ -1984,7 +2052,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
       <figure class="cell cell--a" tabindex="0" role="button" data-anim="cell"
         data-cat="eis" data-lb="assets/flavor-drachenfrucht.webp" data-lb-cap="atelier.cap3" data-lb-all="">
-        <img src="assets/flavor-drachenfrucht.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/flavor-drachenfrucht.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-drachenfrucht-sm.webp 480w, assets/flavor-drachenfrucht.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap3">Drachenfrucht – Farbe aus der Frucht</figcaption>
@@ -1992,7 +2060,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
       <figure class="cell cell--b" tabindex="0" role="button" data-anim="cell"
         data-cat="eis" data-lb="assets/flavor-haselnuss.webp" data-lb-cap="atelier.cap4" data-lb-all="G, H">
-        <img src="assets/flavor-haselnuss.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/flavor-haselnuss.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-haselnuss-sm.webp 480w, assets/flavor-haselnuss.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap4">Haselnuss – geröstet und frisch gemahlen</figcaption>
@@ -2000,26 +2068,34 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
       <figure class="cell cell--c" tabindex="0" role="button" data-anim="cell"
         data-cat="eis" data-lb="assets/flavor-blue-smarties.webp" data-lb-cap="atelier.cap5" data-lb-all="A, C, G">
-        <img src="assets/flavor-blue-smarties.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/flavor-blue-smarties.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-blue-smarties-sm.webp 480w, assets/flavor-blue-smarties.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap5">Blaue Kugel – der Liebling der Kinder</figcaption>
       </figure>
 
-      <figure class="cell cell--a" tabindex="0" role="button" data-anim="cell"
-              data-cat="torten" data-lb="assets/friday-torte.webp" data-lb-cap="atelier.cap6" data-lb-all="A, C, E, F, G">
-        <img src="assets/friday-torte.webp" alt="" loading="lazy" decoding="async">
+      <figure class="cell cell--a cell--rot" tabindex="0" role="button" data-anim="cell"
+              data-cat="torten" data-lb-cap="atelier.cap6" data-lb-all="A, C, E, F, G"
+              data-rotate="assets/friday-torte.webp,assets/torten-vitrine.webp,assets/tortenwerk-cremeschnitte.webp">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap6">Torten von Tortenwerk.at</figcaption>
       </figure>
 
-      <figure class="cell cell--b" tabindex="0" role="button" data-anim="cell"
-              data-cat="torten" data-lb="assets/friday-macarons.webp" data-lb-cap="atelier.cap7" data-lb-all="C, E, G, H">
-        <img src="assets/friday-macarons.webp" alt="" loading="lazy" decoding="async">
+      <figure class="cell cell--b cell--rot" tabindex="0" role="button" data-anim="cell"
+              data-cat="torten" data-lb-cap="atelier.cap7" data-lb-all="C, E, G, H"
+              data-rotate="assets/friday-macarons.webp,assets/friday-cupcakes.webp">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
-        <figcaption class="cell__label" data-i18n="atelier.cap7">Macarons, jeden Freitag frisch</figcaption>
+        <figcaption class="cell__label" data-i18n="atelier.cap7">Macarons und Cupcakes, jeden Freitag frisch</figcaption>
+      </figure>
+
+      <figure class="cell cell--c cell--rot" tabindex="0" role="button" data-anim="cell"
+              data-cat="torten" data-lb-cap="atelier.cap8" data-lb-all="A, C, G"
+              data-rotate="assets/tortenwerk-becher.webp,assets/tortenwerk-tray.webp">
+        <span class="cell__shade" aria-hidden="true"></span>
+        <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
+        <figcaption class="cell__label" data-i18n="atelier.cap8">Dessertbecher und Törtchen</figcaption>
       </figure>
 
     </div>
@@ -2394,15 +2470,15 @@ de: {
   'flavors.tally3Num':'0','flavors.tally3':'Fertigpasten',
   'flavors.vitrineCap':'Die Vitrine am Vormittag, kurz nach dem Befüllen',
   'flavors.classicsTitle':'Immer in der Vitrine','flavors.exoticsTitle':'Heute im Wechsel',
-  'flavors.c1.name':'Oreo','flavors.c1.desc':'Kekse in Sahne gebrochen, mit ganzen Keksen dekoriert.',
-  'flavors.c2.name':'Kinder Bueno','flavors.c2.desc':'Milchcreme mit Haselnuss und knuspriger Waffel.',
-  'flavors.c3.name':'Ferrero Rocher','flavors.c3.desc':'Dunkle Schokolade, Haselnuss und Krokant im Wechsel.',
-  'flavors.c4.name':'Raffaello','flavors.c4.desc':'Kokos und Mandel, hell und ausgesprochen cremig.',
-  'flavors.c5.name':'Haselnuss','flavors.c5.desc':'Ganze Nüsse, langsam geröstet und frisch gemahlen.',
-  'flavors.c6.name':'Pistazie','flavors.c6.desc':'Echte Pistazie, ohne Farbstoff. Deshalb blass und deshalb gut.',
-  'flavors.e1.name':'Drachenfrucht','flavors.e1.desc':'Sorbet ohne Milch',
-  'flavors.e2.name':'Toffifee','flavors.e2.desc':'Karamell und Nuss',
-  'flavors.e3.name':'Weiße Schokolade','flavors.e3.desc':'Sanft und sehr süß',
+  'flavors.c1.name':'Déjà Vu','flavors.c1.desc':'Sauerkirsche mit ganzen Früchten. Die Hausmarke, nach der wir benannt sind.',
+  'flavors.c2.name':'Kinder Bueno','flavors.c2.desc':'Milchcreme mit Haselnuss, dunkler und weißer Schokolade.',
+  'flavors.c3.name':'Haselnuss','flavors.c3.desc':'Ganze Nüsse, langsam geröstet und frisch gemahlen.',
+  'flavors.c4.name':'Stracciatella','flavors.c4.desc':'Sahne mit warmer Schokolade, direkt in der Wanne gebrochen.',
+  'flavors.c5.name':'Oreo','flavors.c5.desc':'Kekse in Sahne gebrochen, mit ganzen Keksen dekoriert.',
+  'flavors.c6.name':'Matcha Zen','flavors.c6.desc':'Japanischer Grüntee, mild und cremig statt bitter.',
+  'flavors.e1.name':'Schoko-Minze','flavors.e1.desc':'Frisch und dunkel zugleich',
+  'flavors.e2.name':'Drachenfrucht','flavors.e2.desc':'Sorbet ohne Milch',
+  'flavors.e3.name':'Pistazie & Schokolade','flavors.e3.desc':'Ohne Farbstoff, deshalb blass',
   'flavors.e4.name':'Schlumpfeis','flavors.e4.desc':'Der Liebling der Kinder',
 
   'prices.eyebrow':'Preise & Genuss','prices.title':'Was was kostet',
@@ -2416,7 +2492,7 @@ de: {
 
   'atelier.filterAria':'Galerie filtern','atelier.fAll':'Alle','atelier.fIce':'Eis',
   'atelier.fCake':'Torten','atelier.fRoom':'Ambiente',
-  'atelier.cap6':'Torten von Tortenwerk.at','atelier.cap7':'Macarons, jeden Freitag frisch',
+  'atelier.cap6':'Torten von Tortenwerk.at','atelier.cap7':'Macarons und Cupcakes, jeden Freitag frisch',
   'atelier.lbAllergens':'Allergene',
   'nav.story':'Die Story','nav.friday':'Freitag','nav.flavors':'Unsere Sorten','nav.craft':'Handwerk',
   'nav.gallery':'Galerie','nav.visit':'Besuch uns','nav.contact':'Kontakt',
@@ -2435,7 +2511,7 @@ de: {
   'atelier.titleB':'sieht und schmeckt',
   'atelier.subtitle':'Von der Skizze an der Wand bis zur perfekten Kugel im Becher.',
   'atelier.text':'In der Gelateria Déjà Vu überlassen wir nichts dem Zufall – jedes Detail wird mit eigenen Händen geschaffen. Während unsere Eis-Meister frische Meisterwerke wie das legendäre Oreo-Eis (jede Wanne exakt abgewogen mit 6,75 kg und handdekoriert) oder das farbintensive Drachenfrucht-Eis kreieren, wurde auch unser Interieur mit dem epischen Wandgemälde von Künstlern komplett handgemalt.',
-  'atelier.baBefore':'Skizze','atelier.baAfter':'Wandbild','atelier.baHint':'Zeigen',
+  'atelier.baBefore':'Skizze','atelier.baAfter':'Wandbild','atelier.baHint':'Antippen zum Wechseln',
   'atelier.badgeWeight':'6,75 kg','atelier.badgeText':'Frisch produziert',
   'atelier.cap1':'Handgemalt, von der ersten Linie an',
   'atelier.cap2':'Jede Wanne gewogen und von Hand dekoriert',
@@ -2557,7 +2633,8 @@ de: {
   'visit.fbLoad':'Facebook-Beiträge laden',
   'cookie.title':'Cookies & Karten',
   'cookie.text':'Wir setzen nur technisch notwendige Cookies. Google Maps wird erst geladen, wenn Sie zustimmen. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.',
-  'cookie.accept':'Alle akzeptieren','cookie.essential':'Nur notwendige'
+  'cookie.accept':'Alle akzeptieren','cookie.essential':'Nur notwendige',
+  'atelier.cap8':'Dessertbecher und Törtchen',
 },
 
 /* ---------------------------------------------------------- ENGLISH */
@@ -2576,15 +2653,15 @@ en: {
   'flavors.tally3Num':'0','flavors.tally3':'Ready-made pastes',
   'flavors.vitrineCap':'The display case in the morning, just after filling',
   'flavors.classicsTitle':'Always in the case','flavors.exoticsTitle':'Rotating today',
-  'flavors.c1.name':'Oreo','flavors.c1.desc':'Biscuits broken into cream, topped with whole cookies.',
-  'flavors.c2.name':'Kinder Bueno','flavors.c2.desc':'Milk cream with hazelnut and crisp wafer.',
-  'flavors.c3.name':'Ferrero Rocher','flavors.c3.desc':'Dark chocolate, hazelnut and praline in layers.',
-  'flavors.c4.name':'Raffaello','flavors.c4.desc':'Coconut and almond, pale and remarkably creamy.',
-  'flavors.c5.name':'Hazelnut','flavors.c5.desc':'Whole nuts, slowly roasted and freshly ground.',
-  'flavors.c6.name':'Pistachio','flavors.c6.desc':'Real pistachio, no colouring. That is why it is pale — and why it is good.',
-  'flavors.e1.name':'Dragon fruit','flavors.e1.desc':'Dairy-free sorbet',
-  'flavors.e2.name':'Toffifee','flavors.e2.desc':'Caramel and nut',
-  'flavors.e3.name':'White chocolate','flavors.e3.desc':'Gentle and very sweet',
+  'flavors.c1.name':'Déjà Vu','flavors.c1.desc':'Sour cherry with whole fruit. The house flavour we are named after.',
+  'flavors.c2.name':'Kinder Bueno','flavors.c2.desc':'Milk cream with hazelnut, dark and white chocolate.',
+  'flavors.c3.name':'Hazelnut','flavors.c3.desc':'Whole nuts, slowly roasted and freshly ground.',
+  'flavors.c4.name':'Stracciatella','flavors.c4.desc':'Cream with warm chocolate, cracked straight into the tub.',
+  'flavors.c5.name':'Oreo','flavors.c5.desc':'Biscuits broken into cream, topped with whole cookies.',
+  'flavors.c6.name':'Matcha Zen','flavors.c6.desc':'Japanese green tea — mild and creamy rather than bitter.',
+  'flavors.e1.name':'Chocolate mint','flavors.e1.desc':'Fresh and dark at once',
+  'flavors.e2.name':'Dragon fruit','flavors.e2.desc':'Dairy-free sorbet',
+  'flavors.e3.name':'Pistachio & chocolate','flavors.e3.desc':'No colouring, hence the pale tone',
   'flavors.e4.name':'Smurf ice cream','flavors.e4.desc':'The children’s favourite',
 
   'prices.eyebrow':'Prices & pleasure','prices.title':'What costs what',
@@ -2598,7 +2675,7 @@ en: {
 
   'atelier.filterAria':'Filter the gallery','atelier.fAll':'All','atelier.fIce':'Ice cream',
   'atelier.fCake':'Cakes','atelier.fRoom':'Interior',
-  'atelier.cap6':'Cakes from Tortenwerk.at','atelier.cap7':'Macarons, fresh every Friday',
+  'atelier.cap6':'Cakes from Tortenwerk.at','atelier.cap7':'Macarons and cupcakes, fresh every Friday',
   'atelier.lbAllergens':'Allergens',
   'nav.story':'Our Story','nav.friday':'Friday','nav.flavors':'Our Flavours','nav.craft':'Craft',
   'nav.gallery':'Gallery','nav.visit':'Visit Us','nav.contact':'Contact',
@@ -2617,7 +2694,7 @@ en: {
   'atelier.titleB':'see and taste',
   'atelier.subtitle':'From the sketch on the wall to the perfect scoop in your cup.',
   'atelier.text':'At Gelateria Déjà Vu, we leave nothing to chance — every detail is made by our own hands. While our ice cream masters create fresh masterpieces like the legendary Oreo ice cream (each tub precisely weighed at 6.75 kg and hand-decorated) or the vibrant dragon fruit flavour, our interior with its epic sunset mural was also completely hand-painted by artists.',
-  'atelier.baBefore':'Sketch','atelier.baAfter':'Mural','atelier.baHint':'Hover',
+  'atelier.baBefore':'Sketch','atelier.baAfter':'Mural','atelier.baHint':'Tap to switch',
   'atelier.badgeWeight':'6.75 kg','atelier.badgeText':'Freshly made',
   'atelier.cap1':'Hand-painted, from the very first line',
   'atelier.cap2':'Every tub weighed and decorated by hand',
@@ -2739,7 +2816,8 @@ en: {
   'visit.fbLoad':'Load Facebook posts',
   'cookie.title':'Cookies & maps',
   'cookie.text':'We use only technically necessary cookies. Google Maps loads only once you agree. More in our <a href="#datenschutz">privacy policy</a>.',
-  'cookie.accept':'Accept all','cookie.essential':'Essential only'
+  'cookie.accept':'Accept all','cookie.essential':'Essential only',
+  'atelier.cap8':'Dessert cups and small tarts',
 },
 
 /* ---------------------------------------------------------- HRVATSKI */
@@ -2758,15 +2836,15 @@ hr: {
   'flavors.tally3Num':'0','flavors.tally3':'Gotovih pasta',
   'flavors.vitrineCap':'Vitrina ujutro, netom nakon punjenja',
   'flavors.classicsTitle':'Uvijek u vitrini','flavors.exoticsTitle':'Danas u izmjeni',
-  'flavors.c1.name':'Oreo','flavors.c1.desc':'Keksi lomljeni u vrhnje, ukrašeni cijelim keksima.',
-  'flavors.c2.name':'Kinder Bueno','flavors.c2.desc':'Mliječna krema s lješnjakom i hrskavim vafelom.',
-  'flavors.c3.name':'Ferrero Rocher','flavors.c3.desc':'Tamna čokolada, lješnjak i krokant u slojevima.',
-  'flavors.c4.name':'Raffaello','flavors.c4.desc':'Kokos i badem, svijetao i izrazito kremast.',
-  'flavors.c5.name':'Lješnjak','flavors.c5.desc':'Cijeli lješnjaci, polako prženi i svježe mljeveni.',
-  'flavors.c6.name':'Pistacija','flavors.c6.desc':'Pravi pistacij, bez bojila. Zato je blijed – i zato je dobar.',
-  'flavors.e1.name':'Zmajevo voće','flavors.e1.desc':'Sorbet bez mlijeka',
-  'flavors.e2.name':'Toffifee','flavors.e2.desc':'Karamela i orašasti plod',
-  'flavors.e3.name':'Bijela čokolada','flavors.e3.desc':'Blaga i vrlo slatka',
+  'flavors.c1.name':'Déjà Vu','flavors.c1.desc':'Višnja s cijelim plodovima. Kućni okus po kojem nosimo ime.',
+  'flavors.c2.name':'Kinder Bueno','flavors.c2.desc':'Mliječna krema s lješnjakom, tamnom i bijelom čokoladom.',
+  'flavors.c3.name':'Lješnjak','flavors.c3.desc':'Cijeli lješnjaci, polako prženi i svježe mljeveni.',
+  'flavors.c4.name':'Stracciatella','flavors.c4.desc':'Vrhnje s toplom čokoladom, lomljenom izravno u posudi.',
+  'flavors.c5.name':'Oreo','flavors.c5.desc':'Keksi lomljeni u vrhnje, ukrašeni cijelim keksima.',
+  'flavors.c6.name':'Matcha Zen','flavors.c6.desc':'Japanski zeleni čaj – blag i kremast, a ne gorak.',
+  'flavors.e1.name':'Čokolada i menta','flavors.e1.desc':'Svježe i tamno istodobno',
+  'flavors.e2.name':'Zmajevo voće','flavors.e2.desc':'Sorbet bez mlijeka',
+  'flavors.e3.name':'Pistacija i čokolada','flavors.e3.desc':'Bez bojila, zato blijed ton',
   'flavors.e4.name':'Štrumpf sladoled','flavors.e4.desc':'Miljenik djece',
 
   'prices.eyebrow':'Cijene i užitak','prices.title':'Što koliko košta',
@@ -2780,7 +2858,7 @@ hr: {
 
   'atelier.filterAria':'Filtriraj galeriju','atelier.fAll':'Sve','atelier.fIce':'Sladoled',
   'atelier.fCake':'Torte','atelier.fRoom':'Ambijent',
-  'atelier.cap6':'Torte iz Tortenwerk.at','atelier.cap7':'Makaroni, svježi svakog petka',
+  'atelier.cap6':'Torte iz Tortenwerk.at','atelier.cap7':'Makaroni i kapkejkovi, svježe svakog petka',
   'atelier.lbAllergens':'Alergeni',
   'nav.story':'Naša priča','nav.friday':'Petak','nav.flavors':'Naše okuse','nav.craft':'Zanat',
   'nav.gallery':'Galerija','nav.visit':'Posjetite nas','nav.contact':'Kontakt',
@@ -2799,7 +2877,7 @@ hr: {
   'atelier.titleB':'vidi i okusi',
   'atelier.subtitle':'Od skice na zidu do savršene kuglice u čašici.',
   'atelier.text':'U Gelateriji Déjà Vu ništa ne prepuštamo slučaju – svaki detalj nastaje vlastitim rukama. Dok naši majstori sladoleda stvaraju svježa remek-djela poput legendarnog Oreo sladoleda (svaka banjica točno izvagana na 6,75 kg i ručno ukrašena) ili jarkog sladoleda od zmajevog voća, naš interijer s epskim muralom zalaska sunca umjetnici su u potpunosti ručno oslikali.',
-  'atelier.baBefore':'Skica','atelier.baAfter':'Mural','atelier.baHint':'Pređite mišem',
+  'atelier.baBefore':'Skica','atelier.baAfter':'Mural','atelier.baHint':'Dodirnite za promjenu',
   'atelier.badgeWeight':'6,75 kg','atelier.badgeText':'Svježe proizvedeno',
   'atelier.cap1':'Ručno oslikano, od prve linije',
   'atelier.cap2':'Svaka banjica izvagana i ručno ukrašena',
@@ -2921,7 +2999,8 @@ hr: {
   'visit.fbLoad':'Učitaj Facebook objave',
   'cookie.title':'Kolačići i karte',
   'cookie.text':'Koristimo samo tehnički nužne kolačiće. Google Maps učitava se tek nakon vašeg pristanka. Više u <a href="#datenschutz">izjavi o zaštiti podataka</a>.',
-  'cookie.accept':'Prihvati sve','cookie.essential':'Samo nužni'
+  'cookie.accept':'Prihvati sve','cookie.essential':'Samo nužni',
+  'atelier.cap8':'Desertne čašice i kolačići',
 }
 
 };
@@ -3391,15 +3470,48 @@ function initBeforeAfter(){
   const tile = document.getElementById('baTile');
   if(!tile) return;
 
-  const toggle = ()=>{
-    const on = tile.classList.toggle('is-revealed');
+  const reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let timer = null, inView = true, paused = false, resume = null;
+
+  const set = on =>{
+    tile.classList.toggle('is-revealed', on);
     tile.setAttribute('aria-pressed', String(on));
   };
+  const toggle = ()=> set(!tile.classList.contains('is-revealed'));
 
-  tile.addEventListener('click', toggle);
+  // Automatischer Wechsel: Skizze und fertiges Wandbild loesen sich
+  // alle vier Sekunden ab, damit der Vorher-Nachher-Effekt auch dann
+  // zu sehen ist, wenn niemand die Kachel anfasst.
+  const start = ()=>{ if(!timer && inView && !paused && !reduced) timer = setInterval(toggle, 4000); };
+  const stop  = ()=>{ clearInterval(timer); timer = null; };
+
+  // Sobald jemand selbst eingreift, haelt der Automat an und uebergibt
+  // die Kontrolle. Nach der letzten Beruehrung laeuft er wieder an.
+  function takeOver(delay){
+    paused = true; stop();
+    clearTimeout(resume);
+    resume = setTimeout(()=>{ paused = false; start(); }, delay);
+  }
+
+  tile.addEventListener('click', ()=>{ takeOver(8000); toggle(); });
   tile.addEventListener('keydown', e=>{
-    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); takeOver(8000); toggle(); }
   });
+  tile.addEventListener('pointerenter', ()=> takeOver(8000));
+  tile.addEventListener('pointerleave', ()=> takeOver(1200));
+
+  document.addEventListener('visibilitychange', ()=>{
+    document.hidden ? stop() : start();
+  });
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{
+      inView = es[0].isIntersecting;
+      inView ? start() : stop();
+    }, {threshold:.25}).observe(tile);
+  }
+
+  start();
 }
 
 /* ============================================================
@@ -3753,6 +3865,96 @@ function initFridaySlider(){
 }
 
 /* ============================================================
+   WECHSELKACHELN
+   Eine Kachel, mehrere Bilder. Gleiches Verhalten wie beim
+   Wandbild: es laeuft von selbst, haelt an, sobald jemand
+   eingreift, und die Lightbox zeigt genau das Bild, das
+   gerade sichtbar ist.
+   ============================================================ */
+function initRotatingTiles(){
+  const tiles = document.querySelectorAll('.cell--rot[data-rotate]');
+  if(!tiles.length) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  tiles.forEach((tile, tileIndex)=>{
+    const srcs = tile.dataset.rotate.split(',').map(x=> x.trim()).filter(Boolean);
+    if(srcs.length < 2) return;
+
+    // Bilder aufbauen: das erste sofort, die uebrigen nachtraeglich.
+    const imgs = srcs.map((src,i)=>{
+      const im = document.createElement('img');
+      im.src = src; im.alt = '';
+      im.decoding = 'async';
+      // Telefone laden die 480-px-Fassung, Desktops die grosse.
+      im.srcset = src.replace('.webp','-sm.webp') + ' 480w, ' + src + ' 1000w';
+      im.sizes  = '(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw';
+      if(i > 0) im.loading = 'lazy';
+      if(i === 0) im.classList.add('is-on');
+      tile.prepend(im);
+      return im;
+    });
+
+    // Punkte, damit man sieht, wie viele Bilder es sind.
+    const dots = document.createElement('span');
+    dots.className = 'cell__count';
+    dots.setAttribute('aria-hidden','true');
+    srcs.forEach((_,i)=>{
+      const d = document.createElement('i');
+      if(i === 0) d.classList.add('is-on');
+      dots.appendChild(d);
+    });
+    tile.appendChild(dots);
+
+    let at = 0, timer = null, inView = true, paused = false, resume = null;
+
+    function show(next){
+      imgs[at].classList.remove('is-on');
+      dots.children[at].classList.remove('is-on');
+      at = (next + imgs.length) % imgs.length;
+      imgs[at].classList.add('is-on');
+      dots.children[at].classList.add('is-on');
+      // Die Lightbox soll das zeigen, was gerade zu sehen ist.
+      tile.dataset.lb = srcs[at];
+    }
+
+    const step  = ()=> show(at + 1);
+    // Versetzter Start, damit nicht alle Kacheln gleichzeitig umspringen.
+    const start = ()=>{ if(!timer && inView && !paused && !reduced) timer = setInterval(step, 4500 + tileIndex * 700); };
+    const stop  = ()=>{ clearInterval(timer); timer = null; };
+
+    function takeOver(delay){
+      paused = true; stop();
+      clearTimeout(resume);
+      resume = setTimeout(()=>{ paused = false; start(); }, delay);
+    }
+
+    // Klick auf die Kachel blaettert weiter; die Lupe oeffnet die Lightbox.
+    tile.addEventListener('click', e=>{
+      if(e.target.closest('.cell__zoom')) return;
+      takeOver(8000); step();
+    });
+    tile.addEventListener('keydown', e=>{
+      if(e.key === 'ArrowRight'){ e.preventDefault(); takeOver(8000); step(); }
+      if(e.key === 'ArrowLeft'){  e.preventDefault(); takeOver(8000); show(at - 1); }
+    });
+    tile.addEventListener('pointerenter', ()=> takeOver(8000));
+    tile.addEventListener('pointerleave', ()=> takeOver(1200));
+
+    document.addEventListener('visibilitychange', ()=>{ document.hidden ? stop() : start(); });
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(es=>{
+        inView = es[0].isIntersecting;
+        inView ? start() : stop();
+      }, {threshold:.25}).observe(tile);
+    }
+
+    tile.dataset.lb = srcs[0];
+    start();
+  });
+}
+
+/* ============================================================
    GALERIE-FILTER
    Nach jedem Filterwechsel müssen die ScrollTrigger neu vermessen
    werden — sonst hängen die Animationen an alten Positionen.
@@ -3830,12 +4032,13 @@ function initLightbox(){
     // Die Vorher/Nachher-Kachel behält ihren Umschalter: dort öffnet
     // nur die Lupe, sonst würde man beim Vergleichen ständig die
     // Lightbox aufreißen.
-    const trigger = c.classList.contains('ba') ? c.querySelector('.cell__zoom') : c;
+    const usesZoomOnly = c.classList.contains('ba') || c.classList.contains('cell--rot');
+    const trigger = usesZoomOnly ? c.querySelector('.cell__zoom') : c;
     trigger.addEventListener('click', ev=>{
-      if(c.classList.contains('ba')) ev.stopPropagation();
+      if(usesZoomOnly) ev.stopPropagation();
       open(i);
     });
-    if(!c.classList.contains('ba')){
+    if(!usesZoomOnly){
       c.addEventListener('keydown', ev=>{
         if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); open(i); }
       });
@@ -3890,6 +4093,7 @@ initBeforeAfter();
 initSticky();
 initForm();
 initFilters();
+initRotatingTiles();
 initLightbox();
 updateFridayBadge();
 
@@ -3900,6 +4104,13 @@ window.addEventListener('load', ()=>{
   initSection34Motion();
   initFinalMotion();
   initFridaySlider();
+
+  // Lazy geladene Bilder ändern die Seitenhöhe. Ohne diese Neuvermessung
+  // zünden die Scroll-Animationen weiter unten an falschen Stellen.
+  if(window.ScrollTrigger){
+    setTimeout(()=> ScrollTrigger.refresh(), 600);
+    window.addEventListener('orientationchange', ()=> setTimeout(()=> ScrollTrigger.refresh(), 300));
+  }
 });
 </script>
 
