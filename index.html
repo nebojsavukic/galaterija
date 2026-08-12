@@ -210,6 +210,17 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
 .nav__side{display:flex;align-items:center;gap:.9rem;flex:none}
 
+/* Facebook im Header */
+.nav__fb{
+  width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);
+  transition:border-color .35s var(--ease),background .35s var(--ease);
+}
+.nav__fb svg{width:15px;height:15px;fill:var(--muted);transition:fill .35s var(--ease)}
+.nav__fb:hover{border-color:var(--gold);background:rgba(223,183,108,.1)}
+.nav__fb:hover svg{fill:var(--gold)}
+@media (max-width:420px){.nav__fb{display:none}}
+
 /* Sprachumschalter */
 .lang{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
 .lang button{
@@ -771,7 +782,262 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 @media (prefers-reduced-motion:reduce){.plaque::after{animation:none;opacity:.5}}
 
 /* ============================================================
-   11. ABSCHNITT 5 — GOOGLE-REZENSIONEN
+   11. ABSCHNITT — UNSERE SORTEN (Live-Vitrine)
+   ============================================================ */
+.sorten{
+  position:relative;padding-block:var(--sec-y);
+  background:
+    radial-gradient(85% 60% at 15% 5%,rgba(217,27,92,.08) 0%,transparent 55%),
+    linear-gradient(180deg,var(--ink-900),var(--ink-800) 45%,var(--ink-900));
+  overflow:hidden;
+}
+.sorten__head{max-width:62ch;margin-bottom:clamp(2rem,4.4vw,3.2rem)}
+.sorten__title{
+  font-size:var(--t-2xl);font-weight:300;letter-spacing:-.03em;max-width:17ch;
+  margin:clamp(1rem,2vw,1.5rem) 0 clamp(.7rem,1.4vw,1rem);
+  font-variation-settings:'SOFT' 40,'WONK' 1;
+}
+.sorten__title em{
+  font-style:italic;font-weight:400;
+  background:linear-gradient(96deg,var(--gold) 10%,var(--vanilla) 52%,var(--gold) 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sorten__text{color:var(--muted);max-width:60ch}
+
+/* Zähler: 25 von 125 */
+.tally{
+  display:flex;flex-wrap:wrap;gap:clamp(1rem,3vw,2.4rem);
+  margin-top:clamp(1.6rem,3vw,2.2rem);padding-top:clamp(1.2rem,2.4vw,1.7rem);
+  border-top:1px solid var(--line-soft);
+}
+.tally div b{
+  display:block;font-family:var(--f-display);font-size:clamp(1.6rem,1.1rem + 2vw,2.6rem);
+  font-weight:400;line-height:1;letter-spacing:-.03em;
+  background:linear-gradient(150deg,var(--gold-lit),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.tally div span{display:block;margin-top:.45rem;font-size:var(--t-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+
+/* Breites Vitrinenbild */
+.vitrine{
+  position:relative;overflow:hidden;border-radius:20px;
+  aspect-ratio:16/11;margin-bottom:clamp(2rem,4vw,3rem);
+}
+@media (min-width:820px){.vitrine{aspect-ratio:21/9}}
+.vitrine img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.vitrine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,10,.3),transparent 45%,rgba(6,6,10,.75))}
+.vitrine figcaption{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(1rem,2.4vw,1.6rem);
+  font-size:var(--t-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--cream);
+}
+
+/* Sechs Klassiker */
+.classics{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(.7rem,1.6vw,1.1rem);
+  margin-bottom:clamp(2.4rem,5vw,3.6rem);
+}
+@media (min-width:720px){.classics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flavor{
+  position:relative;overflow:hidden;
+  padding:clamp(1.1rem,2.4vw,1.6rem);
+  border-radius:16px;border:1px solid var(--line-soft);
+  background:var(--ink-700);
+  transition:border-color .5s var(--ease),transform .5s var(--ease);
+  isolation:isolate;
+}
+.flavor::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--swatch);opacity:.16;
+  transition:opacity .6s var(--ease),transform .8s var(--ease);
+  transform:scale(1);
+}
+.flavor:hover{border-color:rgba(223,183,108,.45);transform:translateY(-4px)}
+.flavor:hover::before{opacity:.34;transform:scale(1.12)}
+.flavor__dot{
+  width:34px;height:34px;border-radius:50%;margin-bottom:.9rem;
+  background:var(--swatch);
+  box-shadow:0 0 0 1px rgba(247,242,232,.18),0 6px 18px -6px var(--swatch);
+}
+.flavor h3{font-family:var(--f-display);font-size:var(--t-lg);font-weight:500;letter-spacing:-.01em;margin-bottom:.4rem}
+.flavor p{font-size:var(--t-sm);color:var(--muted);line-height:1.5;margin-bottom:.9rem}
+.flavor__all{
+  display:inline-block;padding:.28rem .6rem;border-radius:999px;
+  border:1px solid var(--line);
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+}
+
+/* Rotierende Exoten */
+.exotics{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(.7rem,1.6vw,1.1rem);
+}
+@media (min-width:900px){
+  .exotics{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .exotic:nth-child(1){grid-column:span 2;aspect-ratio:16/10}
+  .exotic:nth-child(4){grid-column:span 2;aspect-ratio:16/10}
+}
+.exotic{
+  position:relative;overflow:hidden;border-radius:16px;
+  aspect-ratio:1/1;border:1px solid var(--line-soft);background:var(--ink-700);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(1rem,2.2vw,1.4rem);
+  isolation:isolate;
+}
+.exotic::before{
+  content:"";position:absolute;inset:0;z-index:-2;background:var(--swatch);opacity:.22;
+  transition:opacity .6s var(--ease);
+}
+.exotic:hover::before{opacity:.4}
+.exotic img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform .9s var(--ease),opacity .6s var(--ease)}
+.exotic:hover img{transform:scale(1.06);opacity:.7}
+.exotic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(6,6,10,.88))}
+.exotic b{display:block;font-family:var(--f-display);font-size:var(--t-lg);font-weight:500;letter-spacing:-.01em}
+.exotic span{display:block;margin-top:.3rem;font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+.sorten__note{
+  margin-top:clamp(1.6rem,3vw,2.2rem);
+  font-size:var(--t-sm);color:var(--faint);max-width:60ch;
+}
+
+/* ============================================================
+   12. PREISE & GENUSS
+   ============================================================ */
+.prices{position:relative;padding-block:var(--sec-y);background:var(--ink-900)}
+.prices__head{text-align:center;max-width:52ch;margin:0 auto clamp(2rem,4vw,3rem)}
+.prices__head .eyebrow{justify-content:center}
+.prices__title{
+  font-size:var(--t-2xl);font-weight:300;letter-spacing:-.03em;
+  margin:clamp(1rem,2vw,1.5rem) 0 clamp(.6rem,1.2vw,.9rem);
+  font-variation-settings:'SOFT' 40,'WONK' 1;
+}
+.prices__lead{color:var(--muted)}
+.menu{max-width:760px;margin-inline:auto;padding:clamp(1.4rem,3.2vw,2.6rem);border-radius:20px}
+.menu__group+.menu__group{margin-top:clamp(1.6rem,3vw,2.2rem)}
+.menu h3{
+  font-family:var(--f-body);font-size:var(--t-xs);font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);
+}
+.menu__row{
+  display:flex;align-items:baseline;gap:.9rem;
+  padding:.62rem 0;
+}
+.menu__row dt{font-size:var(--t-base);color:var(--cream);white-space:normal}
+.menu__row .dots{
+  flex:1;min-width:1.5rem;height:1px;align-self:center;
+  background-image:radial-gradient(circle,rgba(247,242,232,.32) 1px,transparent 1px);
+  background-size:5px 1px;background-repeat:repeat-x;
+}
+.menu__row dd{
+  font-family:var(--f-display);font-size:var(--t-lg);font-weight:500;
+  letter-spacing:-.01em;color:var(--gold-lit);white-space:nowrap;
+}
+.menu__row.is-plus dd{color:var(--raspberry)}
+.menu__foot{margin-top:clamp(1.4rem,2.8vw,2rem);padding-top:1rem;border-top:1px solid var(--line-soft);font-size:var(--t-sm);color:var(--faint)}
+
+/* ============================================================
+   13. FREITAGS-SLIDER
+   ============================================================ */
+.slider{position:relative;width:100%;height:100%}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.slider img:first-child{opacity:1}
+.slider__dots{
+  position:absolute;right:clamp(.9rem,2vw,1.3rem);top:clamp(.9rem,2vw,1.3rem);z-index:3;
+  display:flex;gap:.45rem;
+}
+.slider__dots button{
+  width:7px;height:7px;border-radius:50%;padding:0;
+  background:rgba(247,242,232,.32);transition:background .4s var(--ease),transform .4s var(--ease);
+}
+.slider__dots button[aria-current="true"]{background:var(--gold);transform:scale(1.4)}
+
+/* Vorbestell-Hinweis */
+.preorder{
+  margin-top:clamp(1.4rem,2.8vw,2rem);
+  padding:clamp(1.1rem,2.4vw,1.6rem);
+  border-radius:16px;
+  border:1px solid transparent;
+  background:
+    linear-gradient(var(--ink-700),var(--ink-700)) padding-box,
+    linear-gradient(135deg,rgba(223,183,108,.8),rgba(217,27,92,.4)) border-box;
+}
+.preorder p{font-size:var(--t-sm);color:var(--cream);line-height:1.6;margin-bottom:1.1rem}
+.preorder .btn{width:100%}
+@media (min-width:520px){.preorder .btn{width:auto}}
+
+/* ============================================================
+   14. GALERIE-FILTER & LIGHTBOX
+   ============================================================ */
+.filters{
+  display:flex;flex-wrap:wrap;gap:.5rem;
+  margin-bottom:clamp(1.4rem,3vw,2rem);
+}
+.filters button{
+  padding:.55rem 1.1rem;border-radius:999px;
+  border:1px solid var(--line-soft);
+  font-size:var(--t-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);
+  transition:color .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease);
+}
+.filters button:hover{color:var(--cream);border-color:var(--line)}
+.filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink-900)}
+
+.cell.is-hidden{display:none}
+.cell{cursor:pointer}
+.cell__zoom{
+  position:absolute;top:clamp(.8rem,1.8vw,1.1rem);left:clamp(.8rem,1.8vw,1.1rem);z-index:3;
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(6,6,10,.66);backdrop-filter:blur(8px);border:1px solid var(--line);
+  opacity:0;transform:scale(.85);
+  transition:opacity .4s var(--ease),transform .4s var(--ease);
+}
+.cell:hover .cell__zoom,.cell:focus-visible .cell__zoom{opacity:1;transform:scale(1)}
+.cell__zoom svg{width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round}
+.cell--ba .cell__zoom{left:auto;right:clamp(.8rem,1.8vw,1.1rem);top:auto;bottom:clamp(.8rem,1.8vw,1.1rem)}
+
+.lightbox{
+  position:fixed;inset:0;z-index:400;
+  display:grid;grid-template-rows:1fr auto;place-items:center;
+  padding:clamp(1rem,4vw,3rem);
+  background:rgba(3,3,6,.94);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s;
+}
+.lightbox.is-open{opacity:1;visibility:visible}
+.lightbox img{
+  max-width:100%;max-height:72svh;object-fit:contain;
+  border-radius:14px;border:1px solid var(--line);
+  transform:scale(.96);transition:transform .5s var(--ease-out);
+}
+.lightbox.is-open img{transform:scale(1)}
+.lightbox__cap{
+  max-width:62ch;text-align:center;padding-top:clamp(1rem,2.4vw,1.6rem);
+}
+.lightbox__cap b{display:block;font-family:var(--f-display);font-size:var(--t-lg);font-weight:400;margin-bottom:.5rem}
+.lightbox__cap span{font-size:var(--t-sm);color:var(--muted)}
+.lightbox__all{
+  display:inline-block;margin-top:.8rem;padding:.3rem .75rem;border-radius:999px;
+  border:1px solid var(--line);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+}
+.lightbox__close{
+  position:absolute;top:clamp(.8rem,2.4vw,1.6rem);right:clamp(.8rem,2.4vw,1.6rem);
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);background:rgba(6,6,10,.7);color:var(--cream);
+  transition:border-color .3s var(--ease),color .3s var(--ease);
+}
+.lightbox__close:hover{border-color:var(--gold);color:var(--gold)}
+.lightbox__nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);background:rgba(6,6,10,.7);color:var(--cream);font-size:1.2rem;
+  transition:border-color .3s var(--ease),color .3s var(--ease);
+}
+.lightbox__nav:hover{border-color:var(--gold);color:var(--gold)}
+.lightbox__nav.prev{left:clamp(.5rem,2vw,1.6rem)}
+.lightbox__nav.next{right:clamp(.5rem,2vw,1.6rem)}
+
+/* ============================================================
+   15. ABSCHNITT 5 — GOOGLE-REZENSIONEN
    ============================================================ */
 .reviews{
   position:relative;padding-block:var(--sec-y);
@@ -859,7 +1125,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .reviews__actions{display:flex;justify-content:center;margin-top:clamp(1.6rem,3vw,2.2rem)}
 
 /* ============================================================
-   12. ABSCHNITT 6 — KONTAKT
+   16. ABSCHNITT 6 — KONTAKT
    ============================================================ */
 .contact{
   position:relative;padding-block:var(--sec-y);
@@ -898,6 +1164,21 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .info__body dd a:hover{color:var(--gold)}
 .info__body small{display:block;margin-top:.3rem;font-size:var(--t-sm);color:var(--muted);font-weight:400}
 .info__actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:clamp(1.4rem,2.8vw,2rem)}
+
+/* Facebook-Seitenplugin */
+.fbfeed{
+  position:relative;margin-top:clamp(1.6rem,3vw,2.2rem);
+  min-height:220px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line-soft);background:var(--ink-700);
+}
+.fbfeed iframe{width:100%;height:500px;border:0;display:block;overflow:hidden}
+.fbfeed__gate{
+  position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;
+  padding:clamp(1.2rem,3vw,2rem);
+  background:linear-gradient(150deg,var(--ink-700),var(--ink-800));
+}
+.fbfeed__gate p{font-size:var(--t-sm);color:var(--muted);max-width:38ch;margin-bottom:1.1rem}
+.fbfeed__gate.is-gone{display:none}
 
 /* Formular */
 .form{padding:clamp(1.4rem,3vw,2.4rem);border-radius:20px}
@@ -947,7 +1228,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .form__note.is-bad{border-color:rgba(217,27,92,.5);background:rgba(217,27,92,.09);color:#ffb3ca}
 
 /* ============================================================
-   13. STICKY CTA (nur Mobil)
+   17. STICKY CTA (nur Mobil)
    ============================================================ */
 .sticky{
   position:fixed;left:0;right:0;bottom:0;z-index:150;
@@ -965,7 +1246,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 @media (max-width:900px){body{padding-bottom:0}}
 
 /* ============================================================
-   14. ABSCHNITT 7 — KARTE, FOOTER, IMPRESSUM
+   18. ABSCHNITT 7 — KARTE, FOOTER, IMPRESSUM
    ============================================================ */
 .map{position:relative;height:clamp(300px,45vh,460px);background:var(--ink-700);overflow:hidden;border-top:1px solid var(--line)}
 .map iframe{width:100%;height:100%;border:0;display:block;filter:invert(90%) hue-rotate(180deg) saturate(85%) contrast(92%)}
@@ -1073,7 +1354,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .allergens tr:hover td{background:rgba(255,255,255,.025)}
 
 /* ============================================================
-   15. COOKIE-BANNER (DSGVO)
+   19. COOKIE-BANNER (DSGVO)
    ============================================================ */
 .cookie{
   position:fixed;left:clamp(.75rem,3vw,1.75rem);right:clamp(.75rem,3vw,1.75rem);
@@ -1093,7 +1374,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .cookie .btn{padding:.7rem 1.3rem;font-size:var(--t-xs)}
 
 /* ============================================================
-   16. HILFSKLASSEN
+   20. HILFSKLASSEN
    ============================================================ */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
@@ -1119,13 +1400,16 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     <a href="#story"   data-i18n="nav.story">Die Story</a>
     <a href="#freitag" data-i18n="nav.friday">Freitag</a>
     <a href="#sorten"  data-i18n="nav.flavors">Unsere Sorten</a>
+    <a href="#preise"  data-i18n="nav.prices">Preise</a>
     <a href="#handwerk" data-i18n="nav.craft">Handwerk</a>
-    <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
-    <a href="#besuch"  data-i18n="nav.visit">Besuch uns</a>
+    <a href="#besuch"   data-i18n="nav.visit">Besuch uns</a>
     <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
   </nav>
 
   <div class="nav__side">
+    <a class="nav__fb" data-fb="owner" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
+    </a>
     <div class="lang" role="group" aria-label="Sprache wählen">
       <button type="button" data-lang="de" aria-pressed="true">DE</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -1218,14 +1502,18 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
           <span data-i18n="story.stat1">Freundschaft als Ursprung</span>
         </div>
         <div class="stat" data-anim="stat">
-          <b data-count="30" data-suffix="+">30+</b>
-          <span data-i18n="story.stat2">Sorten täglich</span>
+          <b data-count="125" data-suffix="+">125+</b>
+          <span data-i18n="story.stat2">Rezepte im Buch</span>
         </div>
         <div class="stat" data-anim="stat">
           <b data-count="100" data-suffix="%">100%</b>
           <span data-i18n="story.stat3">Eigene Produktion</span>
         </div>
       </dl>
+
+      <div class="info__actions">
+        <a class="btn btn--gold" href="#sorten" data-i18n="story.ctaFlavors">Unsere Sorten ansehen</a>
+      </div>
     </div>
 
     <!-- Rechte Spalte: Bento -->
@@ -1249,9 +1537,10 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       </figure>
 
       <div class="bond" data-anim="tile">
-        <span class="bond__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M8 15a4 4 0 1 1 0-8h2M16 9a4 4 0 1 1 0 8h-2M8.5 11h7"/></svg>
-        </span>
+        <a class="bond__mark" id="partnerLink" href="#" target="_blank" rel="noopener noreferrer"
+           data-i18n-aria="story.bondAria" aria-label="Partnerbetrieb in Domašinec auf Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15a4 4 0 1 1 0-8h2M16 9a4 4 0 1 1 0 8h-2M8.5 11h7"/></svg>
+        </a>
         <span class="bond__text">
           <b data-i18n="story.bondTitle">Ein Name, ein Logo, ein Versprechen</b>
           <span data-i18n="story.bondText">Josip übernahm den Namen seines Freundes – der Freund übernahm Josips Logo. Getauscht wurde nur, was zählt.</span>
@@ -1292,15 +1581,205 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
           <dd data-i18n="friday.metaStockValue">Limitiert, solange der Vorrat reicht</dd>
         </div>
       </dl>
+
+      <div class="preorder">
+        <p data-i18n="friday.preorder">Ihr besonderer Anlass verdient ein Meisterwerk – exklusive Torten, Macarons, Cupcakes und alle weiteren handgefertigten Produkte von Tortenwerk.at können ab sofort direkt bei uns im Lokal für Ihre Feierlichkeiten vorbestellt werden!</p>
+        <a class="btn btn--gold" id="preorderBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="friday.preorderCta">Jetzt vorbestellen</a>
+      </div>
     </div>
 
     <figure class="friday__figure gilt" data-anim="clear">
-      <img src="assets/waffles-counter.webp" alt="" loading="lazy" decoding="async">
+      <div class="slider" id="fridaySlider">
+        <img src="assets/friday-torte.webp"    alt="" fetchpriority="high" decoding="async">
+        <img src="assets/friday-macarons.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/friday-cupcakes.webp" alt="" loading="lazy" decoding="async">
+        <div class="slider__dots" id="fridayDots" role="tablist" aria-label="Bildauswahl"></div>
+      </div>
       <figcaption class="friday__stamp">
         <b data-i18n="friday.stampTitle">Torten, Macarons, Cupcakes</b>
         <span data-i18n="friday.stampSub">Handgefertigt, wöchentlich neu</span>
       </figcaption>
     </figure>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     ABSCHNITT — UNSERE SORTEN (Live-Vitrine)
+     ============================================================ -->
+<section class="sorten" id="sorten">
+  <div class="wrap">
+
+    <header class="sorten__head">
+      <p class="eyebrow" data-i18n="flavors.eyebrow">Unsere Sorten</p>
+      <h2 class="sorten__title" data-anim="blur">
+        <span data-i18n="flavors.titleA">Jeden Tag eine andere</span>
+        <em data-i18n="flavors.titleB">Auswahl in der Vitrine</em>
+      </h2>
+      <p class="sorten__text" data-anim="blur" data-i18n="flavors.lead">Jeden Tag wählen wir 25 frische Eissorten live in unserer Vitrine aus einem geheimen Rezeptbuch von über 125 einzigartigen Kreationen. Kommen Sie vorbei und entdecken Sie die Magie von heute!</p>
+
+      <dl class="tally">
+        <div><b data-i18n="flavors.tally1Num">25</b><span data-i18n="flavors.tally1">Sorten täglich live</span></div>
+        <div><b data-i18n="flavors.tally2Num">125+</b><span data-i18n="flavors.tally2">Rezepte im Buch</span></div>
+        <div><b data-i18n="flavors.tally3Num">0</b><span data-i18n="flavors.tally3">Fertigpasten</span></div>
+      </dl>
+    </header>
+
+    <figure class="vitrine" data-anim="clear">
+      <img src="assets/vitrine-morning.webp" data-i18n-alt="flavors.vitrineCap" alt="Die Vitrine am Vormittag, kurz nach dem Befüllen" loading="lazy" decoding="async">
+      <figcaption data-i18n="flavors.vitrineCap">Die Vitrine am Vormittag, kurz nach dem Befüllen</figcaption>
+    </figure>
+
+    <!-- Sechs Klassiker, die immer da sind -->
+    <h3 class="eyebrow" style="margin-bottom:1.2rem" data-i18n="flavors.classicsTitle">Immer in der Vitrine</h3>
+    <div class="classics">
+
+      <article class="flavor" style="--swatch:#3a3a42" data-anim="cell">
+        <span class="flavor__dot" aria-hidden="true"></span>
+        <h3 data-i18n="flavors.c1.name">Oreo</h3>
+        <p data-i18n="flavors.c1.desc">Kekse in Sahne gebrochen, mit ganzen Keksen dekoriert.</p>
+        <span class="flavor__all">A, C, F, G</span>
+      </article>
+
+      <article class="flavor" style="--swatch:#b8763f" data-anim="cell">
+        <span class="flavor__dot" aria-hidden="true"></span>
+        <h3 data-i18n="flavors.c2.name">Kinder Bueno</h3>
+        <p data-i18n="flavors.c2.desc">Milchcreme mit Haselnuss und knuspriger Waffel.</p>
+        <span class="flavor__all">A, C, G, H</span>
+      </article>
+
+      <article class="flavor" style="--swatch:#7a4a22" data-anim="cell">
+        <span class="flavor__dot" aria-hidden="true"></span>
+        <h3 data-i18n="flavors.c3.name">Ferrero Rocher</h3>
+        <p data-i18n="flavors.c3.desc">Dunkle Schokolade, Haselnuss und Krokant im Wechsel.</p>
+        <span class="flavor__all">A, C, G, H</span>
+      </article>
+
+      <article class="flavor" style="--swatch:#efe6d5" data-anim="cell">
+        <span class="flavor__dot" aria-hidden="true"></span>
+        <h3 data-i18n="flavors.c4.name">Raffaello</h3>
+        <p data-i18n="flavors.c4.desc">Kokos und Mandel, hell und ausgesprochen cremig.</p>
+        <span class="flavor__all">C, G, H</span>
+      </article>
+
+      <article class="flavor" style="--swatch:#c9a06a" data-anim="cell">
+        <span class="flavor__dot" aria-hidden="true"></span>
+        <h3 data-i18n="flavors.c5.name">Haselnuss</h3>
+        <p data-i18n="flavors.c5.desc">Ganze Nüsse, langsam geröstet und frisch gemahlen.</p>
+        <span class="flavor__all">G, H</span>
+      </article>
+
+      <article class="flavor" style="--swatch:#93a25b" data-anim="cell">
+        <span class="flavor__dot" aria-hidden="true"></span>
+        <h3 data-i18n="flavors.c6.name">Pistazie</h3>
+        <p data-i18n="flavors.c6.desc">Echte Pistazie, ohne Farbstoff. Deshalb blass und deshalb gut.</p>
+        <span class="flavor__all">G, H</span>
+      </article>
+
+    </div>
+
+    <!-- Wechselnde Exoten -->
+    <h3 class="eyebrow" style="margin-bottom:1.2rem" data-i18n="flavors.exoticsTitle">Heute im Wechsel</h3>
+    <div class="exotics">
+
+      <article class="exotic" style="--swatch:#d91b5c" data-anim="cell">
+        <img src="assets/flavor-drachenfrucht.webp" alt="" loading="lazy" decoding="async">
+        <b data-i18n="flavors.e1.name">Drachenfrucht</b>
+        <span data-i18n="flavors.e1.desc">Sorbet ohne Milch</span>
+      </article>
+
+      <article class="exotic" style="--swatch:#a9762f" data-anim="cell">
+        <b data-i18n="flavors.e2.name">Toffifee</b>
+        <span data-i18n="flavors.e2.desc">Karamell und Nuss</span>
+      </article>
+
+      <article class="exotic" style="--swatch:#f1e5ac" data-anim="cell">
+        <b data-i18n="flavors.e3.name">Weiße Schokolade</b>
+        <span data-i18n="flavors.e3.desc">Sanft und sehr süß</span>
+      </article>
+
+      <article class="exotic" style="--swatch:#4bb8e0" data-anim="cell">
+        <img src="assets/flavor-blue-smarties.webp" alt="" loading="lazy" decoding="async">
+        <b data-i18n="flavors.e4.name">Schlumpfeis</b>
+        <span data-i18n="flavors.e4.desc">Der Liebling der Kinder</span>
+      </article>
+
+    </div>
+
+    <p class="sorten__note" data-i18n="flavors.allergens">Alle Allergene sind direkt an der Sorte ausgezeichnet. Fragen Sie uns gern – wir beraten Sie an der Theke.</p>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     ABSCHNITT — PREISE & GENUSS
+     ============================================================ -->
+<section class="prices" id="preise">
+  <div class="wrap">
+
+    <header class="prices__head">
+      <p class="eyebrow" data-i18n="prices.eyebrow">Preise & Genuss</p>
+      <h2 class="prices__title" data-anim="blur" data-i18n="prices.title">Was was kostet</h2>
+      <p class="prices__lead" data-anim="blur" data-i18n="prices.lead">Ehrliche Preise, keine versteckten Aufschläge.</p>
+    </header>
+
+    <div class="menu gilt" data-anim="panel">
+
+      <div class="menu__group">
+        <h3 data-i18n="prices.g1">Aus der Vitrine</h3>
+        <dl>
+          <div class="menu__row">
+            <dt data-i18n="prices.p1">Eiskugel, eine Kugel</dt>
+            <span class="dots" aria-hidden="true"></span>
+            <dd>€ 2,20</dd>
+          </div>
+          <div class="menu__row">
+            <dt data-i18n="prices.p2">Zwei Kugeln</dt>
+            <span class="dots" aria-hidden="true"></span>
+            <dd>€ 4,10</dd>
+          </div>
+          <div class="menu__row is-plus">
+            <dt data-i18n="prices.p3">Premium- und Spezialsorten, Aufschlag</dt>
+            <span class="dots" aria-hidden="true"></span>
+            <dd>+ € 0,50</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="menu__group">
+        <h3 data-i18n="prices.g2">Handwerk</h3>
+        <dl>
+          <div class="menu__row">
+            <dt data-i18n="prices.p4">Gourmet-Waffel, dekorierter Kornett</dt>
+            <span class="dots" aria-hidden="true"></span>
+            <dd>€ 4,80</dd>
+          </div>
+          <div class="menu__row">
+            <dt data-i18n="prices.p5">Luxury Déjà Vu Becher, mit Topping</dt>
+            <span class="dots" aria-hidden="true"></span>
+            <dd>€ 5,90</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="menu__group">
+        <h3 data-i18n="prices.g3">Freitags von Tortenwerk.at</h3>
+        <dl>
+          <div class="menu__row">
+            <dt data-i18n="prices.p6">Tortenstück</dt>
+            <span class="dots" aria-hidden="true"></span>
+            <dd>€ 4,50</dd>
+          </div>
+          <div class="menu__row">
+            <dt data-i18n="prices.p7">Premium Macaron, ein Stück</dt>
+            <span class="dots" aria-hidden="true"></span>
+            <dd>€ 2,20</dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="menu__foot" data-i18n="prices.note">Alle Preise in Euro, inklusive gesetzlicher Abgaben. Änderungen vorbehalten.</p>
+    </div>
 
   </div>
 </section>
@@ -1321,10 +1800,18 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       <p class="atelier__text" data-anim="blur" data-i18n="atelier.text">In der Gelateria Déjà Vu überlassen wir nichts dem Zufall.</p>
     </header>
 
-    <div class="atelier__grid">
+    <div class="filters" role="group" data-i18n-aria="atelier.filterAria" aria-label="Galerie filtern">
+      <button type="button" data-filter="all"      aria-pressed="true"  data-i18n="atelier.fAll">Alle</button>
+      <button type="button" data-filter="eis"      aria-pressed="false" data-i18n="atelier.fIce">Eis</button>
+      <button type="button" data-filter="torten"   aria-pressed="false" data-i18n="atelier.fCake">Torten</button>
+      <button type="button" data-filter="ambiente" aria-pressed="false" data-i18n="atelier.fRoom">Ambiente</button>
+    </div>
+
+    <div class="atelier__grid" id="galleryGrid">
 
       <!-- Kachel 1 — Vorher/Nachher: Skizze wird Wandbild -->
-      <figure class="cell cell--ba ba" id="baTile" tabindex="0" role="button" aria-pressed="false" data-anim="cell">
+      <figure class="cell cell--ba ba" id="baTile" tabindex="0" role="button" aria-pressed="false" data-anim="cell"
+        data-cat="ambiente" data-lb="assets/mural-wide.webp" data-lb-cap="atelier.cap1" data-lb-all="">
         <img class="ba__before" src="assets/mural-artist.webp" alt="" loading="lazy" decoding="async">
         <img class="ba__after"  src="assets/mural-wide.webp"   alt="" loading="lazy" decoding="async">
         <span class="cell__shade" aria-hidden="true"></span>
@@ -1334,36 +1821,61 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
           <span data-i18n="atelier.baAfter">Wandbild</span>
         </span>
         <span class="ba__hint" data-i18n="atelier.baHint">Zeigen</span>
+        <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap1">Handgemalt, von der ersten Linie an</figcaption>
       </figure>
 
       <!-- Kachel 2 — Oreo auf der Waage -->
-      <figure class="cell cell--oreo" data-anim="cell">
+      <figure class="cell cell--oreo" tabindex="0" role="button" data-anim="cell"
+        data-cat="eis" data-lb="assets/oreo-block.webp" data-lb-cap="atelier.cap2" data-lb-all="A, C, F, G">
         <img src="assets/oreo-block.webp" alt="" loading="lazy" decoding="async">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="plaque">
           <b data-i18n="atelier.badgeWeight">6,75 kg</b>
           <span data-i18n="atelier.badgeText">Frisch produziert</span>
         </span>
+        <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap2">Jede Wanne gewogen und von Hand dekoriert</figcaption>
       </figure>
 
-      <figure class="cell cell--a" data-anim="cell">
+      <figure class="cell cell--a" tabindex="0" role="button" data-anim="cell"
+        data-cat="eis" data-lb="assets/flavor-drachenfrucht.webp" data-lb-cap="atelier.cap3" data-lb-all="">
         <img src="assets/flavor-drachenfrucht.webp" alt="" loading="lazy" decoding="async">
         <span class="cell__shade" aria-hidden="true"></span>
+        <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap3">Drachenfrucht – Farbe aus der Frucht</figcaption>
       </figure>
 
-      <figure class="cell cell--b" data-anim="cell">
+      <figure class="cell cell--b" tabindex="0" role="button" data-anim="cell"
+        data-cat="eis" data-lb="assets/flavor-haselnuss.webp" data-lb-cap="atelier.cap4" data-lb-all="G, H">
         <img src="assets/flavor-haselnuss.webp" alt="" loading="lazy" decoding="async">
         <span class="cell__shade" aria-hidden="true"></span>
+        <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap4">Haselnuss – geröstet und frisch gemahlen</figcaption>
       </figure>
 
-      <figure class="cell cell--c" data-anim="cell">
+      <figure class="cell cell--c" tabindex="0" role="button" data-anim="cell"
+        data-cat="eis" data-lb="assets/flavor-blue-smarties.webp" data-lb-cap="atelier.cap5" data-lb-all="A, C, G">
         <img src="assets/flavor-blue-smarties.webp" alt="" loading="lazy" decoding="async">
         <span class="cell__shade" aria-hidden="true"></span>
+        <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap5">Blaue Kugel – der Liebling der Kinder</figcaption>
+      </figure>
+
+      <figure class="cell cell--a" tabindex="0" role="button" data-anim="cell"
+              data-cat="torten" data-lb="assets/friday-torte.webp" data-lb-cap="atelier.cap6" data-lb-all="A, C, E, F, G">
+        <img src="assets/friday-torte.webp" alt="" loading="lazy" decoding="async">
+        <span class="cell__shade" aria-hidden="true"></span>
+        <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
+        <figcaption class="cell__label" data-i18n="atelier.cap6">Torten von Tortenwerk.at</figcaption>
+      </figure>
+
+      <figure class="cell cell--b" tabindex="0" role="button" data-anim="cell"
+              data-cat="torten" data-lb="assets/friday-macarons.webp" data-lb-cap="atelier.cap7" data-lb-all="C, E, G, H">
+        <img src="assets/friday-macarons.webp" alt="" loading="lazy" decoding="async">
+        <span class="cell__shade" aria-hidden="true"></span>
+        <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
+        <figcaption class="cell__label" data-i18n="atelier.cap7">Macarons, jeden Freitag frisch</figcaption>
       </figure>
 
     </div>
@@ -1490,7 +2002,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   <div class="wrap contact__grid">
 
     <!-- Linke Spalte: alles, was man zum Herkommen braucht -->
-    <div>
+    <div id="besuch">
       <p class="eyebrow" data-i18n="visit.eyebrow">Besuch uns</p>
       <h2 class="contact__title" data-anim="blur" data-i18n="visit.title">Mitten in Feldbach, direkt an der Grazer Straße</h2>
       <p class="contact__lead" data-anim="blur" data-i18n="visit.lead">Sie finden uns im Zentrum – erkennbar am beleuchteten Schild.</p>
@@ -1550,6 +2062,14 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       <div class="info__actions">
         <a class="btn btn--gold" href="tel:+436643912045" data-i18n="visit.call">Anrufen</a>
         <a class="btn btn--ghost" id="routeBtn" href="#" target="_blank" rel="noopener" data-i18n="visit.route">Route planen</a>
+      </div>
+
+      <!-- Facebook-Seitenplugin. Lädt erst nach Zustimmung, wie die Karte. -->
+      <div class="fbfeed" id="fbFeed">
+        <div class="fbfeed__gate" id="fbGate">
+          <p data-i18n="visit.fbConsent">Der Facebook-Beitragsstrom lädt erst, wenn Sie zustimmen. Dabei werden Daten an Meta übertragen.</p>
+          <button class="btn btn--ghost" id="fbLoad" data-i18n="visit.fbLoad">Facebook-Beiträge laden</button>
+        </div>
       </div>
     </div>
 
@@ -1620,7 +2140,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
         <img src="assets/logo.webp" alt="Gelateria Déjà Vu" width="56" height="56" loading="lazy">
         <p data-i18n="footer.tagline">Handgerührtes Eis aus Feldbach. Seit dem ersten Tag in Familienhand.</p>
         <div class="social">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <a href="#" data-fb="owner" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
           </a>
           <a href="mailto:barbas.josip@gmail.com" aria-label="E-Mail">
@@ -1672,6 +2192,21 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     </div>
   </div>
 </footer>
+
+<!-- ============================================================
+     LIGHTBOX-GALERIE
+     ============================================================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbCap" hidden>
+  <button class="lightbox__close" type="button" id="lbClose" aria-label="Schließen">✕</button>
+  <button class="lightbox__nav prev" type="button" id="lbPrev" aria-label="Vorheriges Bild">‹</button>
+  <button class="lightbox__nav next" type="button" id="lbNext" aria-label="Nächstes Bild">›</button>
+  <img id="lbImg" src="" alt="">
+  <figcaption class="lightbox__cap">
+    <b id="lbCap"></b>
+    <span id="lbAllLabel" data-i18n="atelier.lbAllergens">Allergene</span>
+    <span class="lightbox__all" id="lbAll" hidden></span>
+  </figcaption>
+</div>
 
 <!-- ============================================================
      STICKY CTA — nur Mobil
@@ -1771,6 +2306,15 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
 <script>
 /* ============================================================
+   VERIFIZIERTE LINK-KONSTANTEN
+   Vom Inhaber freigegeben. Werden im Header, in Sektion 2,
+   in Sektion 3 und im Footer verwendet.
+   ============================================================ */
+const CONFIG_INHABER_FB    = "https://www.facebook.com/p/DejaVu-Gelateria-Feldbach-61556989821047/";
+const CONFIG_PARTNER_HR_FB = "https://www.facebook.com/dejavu.domasinec/";
+const CONFIG_TORTENWERK_FB = "https://www.facebook.com/TORTENWERK.at/";
+
+/* ============================================================
    SITE_CONFIG — alle veränderlichen Daten an einer Stelle
    ============================================================ */
 const SITE = {
@@ -1788,7 +2332,9 @@ const SITE = {
   authority: 'BH Südoststeiermark',
   chamber: 'Wirtschaftskammer Steiermark (WKO)',
   responsible: 'Josip Barbaš',
-  facebook: 'https://facebook.com',
+  fbOwner:      CONFIG_INHABER_FB,
+  fbPartnerHR:  CONFIG_PARTNER_HR_FB,
+  fbTortenwerk: CONFIG_TORTENWERK_FB,
   formspree: 'https://formspree.io/f/xnpadbew',
   mapsEmbed: 'https://www.google.com/maps?q=Grazer%20Stra%C3%9Fe%2016,%208330%20Feldbach,%20Austria&output=embed',
   mapsLink:  'https://www.google.com/maps/dir/?api=1&destination=Grazer+Stra%C3%9Fe+16%2C+8330+Feldbach%2C+Austria',
@@ -1803,6 +2349,44 @@ const I18N = {
 
 /* ---------------------------------------------------------- DEUTSCH */
 de: {
+  'nav.prices':'Preise',
+  'story.stat2':'Rezepte im Buch','story.ctaFlavors':'Unsere Sorten ansehen',
+  'story.bondAria':'Partnerbetrieb in Domašinec auf Facebook öffnen',
+
+  'friday.preorder':'Ihr besonderer Anlass verdient ein Meisterwerk – exklusive Torten, Macarons, Cupcakes und alle weiteren handgefertigten Produkte von Tortenwerk.at können ab sofort direkt bei uns im Lokal für Ihre Feierlichkeiten vorbestellt werden!',
+  'friday.preorderCta':'Jetzt vorbestellen',
+
+  'flavors.titleA':'Jeden Tag eine andere','flavors.titleB':'Auswahl in der Vitrine',
+  'flavors.lead':'Jeden Tag wählen wir 25 frische Eissorten live in unserer Vitrine aus einem geheimen Rezeptbuch von über 125 einzigartigen Kreationen. Kommen Sie vorbei und entdecken Sie die Magie von heute!',
+  'flavors.tally1Num':'25','flavors.tally1':'Sorten täglich live',
+  'flavors.tally2Num':'125+','flavors.tally2':'Rezepte im Buch',
+  'flavors.tally3Num':'0','flavors.tally3':'Fertigpasten',
+  'flavors.vitrineCap':'Die Vitrine am Vormittag, kurz nach dem Befüllen',
+  'flavors.classicsTitle':'Immer in der Vitrine','flavors.exoticsTitle':'Heute im Wechsel',
+  'flavors.c1.name':'Oreo','flavors.c1.desc':'Kekse in Sahne gebrochen, mit ganzen Keksen dekoriert.',
+  'flavors.c2.name':'Kinder Bueno','flavors.c2.desc':'Milchcreme mit Haselnuss und knuspriger Waffel.',
+  'flavors.c3.name':'Ferrero Rocher','flavors.c3.desc':'Dunkle Schokolade, Haselnuss und Krokant im Wechsel.',
+  'flavors.c4.name':'Raffaello','flavors.c4.desc':'Kokos und Mandel, hell und ausgesprochen cremig.',
+  'flavors.c5.name':'Haselnuss','flavors.c5.desc':'Ganze Nüsse, langsam geröstet und frisch gemahlen.',
+  'flavors.c6.name':'Pistazie','flavors.c6.desc':'Echte Pistazie, ohne Farbstoff. Deshalb blass und deshalb gut.',
+  'flavors.e1.name':'Drachenfrucht','flavors.e1.desc':'Sorbet ohne Milch',
+  'flavors.e2.name':'Toffifee','flavors.e2.desc':'Karamell und Nuss',
+  'flavors.e3.name':'Weiße Schokolade','flavors.e3.desc':'Sanft und sehr süß',
+  'flavors.e4.name':'Schlumpfeis','flavors.e4.desc':'Der Liebling der Kinder',
+
+  'prices.eyebrow':'Preise & Genuss','prices.title':'Was was kostet',
+  'prices.lead':'Ehrliche Preise, keine versteckten Aufschläge.',
+  'prices.g1':'Aus der Vitrine','prices.g2':'Handwerk','prices.g3':'Freitags von Tortenwerk.at',
+  'prices.p1':'Eiskugel, eine Kugel','prices.p2':'Zwei Kugeln',
+  'prices.p3':'Premium- und Spezialsorten, Aufschlag',
+  'prices.p4':'Gourmet-Waffel, dekorierter Kornett','prices.p5':'Luxury Déjà Vu Becher, mit Topping',
+  'prices.p6':'Tortenstück','prices.p7':'Premium Macaron, ein Stück',
+  'prices.note':'Alle Preise in Euro, inklusive gesetzlicher Abgaben. Änderungen vorbehalten.',
+
+  'atelier.filterAria':'Galerie filtern','atelier.fAll':'Alle','atelier.fIce':'Eis',
+  'atelier.fCake':'Torten','atelier.fRoom':'Ambiente',
+  'atelier.cap6':'Torten von Tortenwerk.at','atelier.cap7':'Macarons, jeden Freitag frisch',
+  'atelier.lbAllergens':'Allergene',
   'nav.story':'Die Story','nav.friday':'Freitag','nav.flavors':'Unsere Sorten','nav.craft':'Handwerk',
   'nav.gallery':'Galerie','nav.visit':'Besuch uns','nav.contact':'Kontakt',
 
@@ -1848,15 +2432,14 @@ de: {
   'story.p3':'Aus einem Augenzwinkern wurde eine Vision. Nach reiflicher Überlegung fragte Josip: „Wenn ich eine Gelateria eröffne, würdest du dann genau dasselbe Meister-Eis für mich produzieren?“ Der Freund willigte ein. Mit dem bedingungslosen Rückhalt und der Unterstützung seiner Familie kaufte Josip das Lokal in Feldbach.',
   'story.p4':'Als Zeichen ihrer tiefen Verbundenheit übernahm Josip den Namen der Gelateria seines Freundes – während der Freund im Gegenzug Josips Design-Logo für seinen eigenen Betrieb übernahm.',
   'story.p5':'Heute, getragen von wahrer Freundschaft, familiärem Zusammenhalt und handwerklicher Perfektion, lebt Josip seinen Traum. Ein Traum, den man in jeder einzelnen cremigen Kugel schmeckt – zur absoluten Begeisterung unserer geschätzten Gäste in Feldbach.',
-  'story.stat1':'Freundschaft als Ursprung','story.stat2':'Sorten täglich','story.stat3':'Eigene Produktion',
+  'story.stat1':'Freundschaft als Ursprung','story.stat3':'Eigene Produktion',
   'story.bondTitle':'Ein Name, ein Logo, ein Versprechen',
   'story.bondText':'Josip übernahm den Namen seines Freundes – der Freund übernahm Josips Logo. Getauscht wurde nur, was zählt.',
   'story.cap1':'Familie zuerst – Josip im Fenster seines Lokals',
   'story.cap2':'Vor der Tür in Feldbach',
   'story.cap3':'Gäste an der Grazer Straße',
 
-  'flavors.eyebrow':'Unsere Sorten','flavors.title':'Was heute in der Vitrine steht',
-  'flavors.lead':'Über 30 Sorten – Klassiker, Fruchtsorbets und Kreationen, die es so nur bei uns gibt. Die Auswahl wechselt mit der Saison.',
+  'flavors.eyebrow':'Unsere Sorten',
   'flavors.f1.name':'Steirergold','flavors.f1.desc':'Gerösteter Kürbiskern mit steirischem Kernöl. Unsere Hommage an die Region.',
   'flavors.f2.name':'Déjà Vu','flavors.f2.desc':'Sauerkirsche mit ganzen Früchten. Die Hausmarke, nach der wir benannt sind.',
   'flavors.f3.name':'Haselnuss','flavors.f3.desc':'Ganze Nüsse, langsam geröstet und frisch gemahlen.',
@@ -1938,6 +2521,8 @@ de: {
   'allergen.L':'Sellerie','allergen.M':'Senf','allergen.N':'Sesam','allergen.O':'Sulfite und Schwefeldioxid',
   'allergen.P':'Lupinen','allergen.R':'Weichtiere',
 
+  'visit.fbConsent':'Der Facebook-Beitragsstrom lädt erst, wenn Sie zustimmen. Dabei werden Daten an Meta übertragen.',
+  'visit.fbLoad':'Facebook-Beiträge laden',
   'cookie.title':'Cookies & Karten',
   'cookie.text':'Wir setzen nur technisch notwendige Cookies. Google Maps wird erst geladen, wenn Sie zustimmen. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.',
   'cookie.accept':'Alle akzeptieren','cookie.essential':'Nur notwendige'
@@ -1945,6 +2530,44 @@ de: {
 
 /* ---------------------------------------------------------- ENGLISH */
 en: {
+  'nav.prices':'Prices',
+  'story.stat2':'Recipes in the book','story.ctaFlavors':'See our flavours',
+  'story.bondAria':'Open the partner shop in Domašinec on Facebook',
+
+  'friday.preorder':'Your special occasion deserves a masterpiece – exclusive cakes, macarons, cupcakes, and all other handmade products from Tortenwerk.at can now be pre-ordered directly at our shop for your celebrations!',
+  'friday.preorderCta':'Pre-order now',
+
+  'flavors.titleA':'A different selection','flavors.titleB':'in the case every day',
+  'flavors.lead':'Every day we pick 25 fresh flavours live in our display case from a secret recipe book of more than 125 unique creations. Come by and discover today’s magic!',
+  'flavors.tally1Num':'25','flavors.tally1':'Flavours live each day',
+  'flavors.tally2Num':'125+','flavors.tally2':'Recipes in the book',
+  'flavors.tally3Num':'0','flavors.tally3':'Ready-made pastes',
+  'flavors.vitrineCap':'The display case in the morning, just after filling',
+  'flavors.classicsTitle':'Always in the case','flavors.exoticsTitle':'Rotating today',
+  'flavors.c1.name':'Oreo','flavors.c1.desc':'Biscuits broken into cream, topped with whole cookies.',
+  'flavors.c2.name':'Kinder Bueno','flavors.c2.desc':'Milk cream with hazelnut and crisp wafer.',
+  'flavors.c3.name':'Ferrero Rocher','flavors.c3.desc':'Dark chocolate, hazelnut and praline in layers.',
+  'flavors.c4.name':'Raffaello','flavors.c4.desc':'Coconut and almond, pale and remarkably creamy.',
+  'flavors.c5.name':'Hazelnut','flavors.c5.desc':'Whole nuts, slowly roasted and freshly ground.',
+  'flavors.c6.name':'Pistachio','flavors.c6.desc':'Real pistachio, no colouring. That is why it is pale — and why it is good.',
+  'flavors.e1.name':'Dragon fruit','flavors.e1.desc':'Dairy-free sorbet',
+  'flavors.e2.name':'Toffifee','flavors.e2.desc':'Caramel and nut',
+  'flavors.e3.name':'White chocolate','flavors.e3.desc':'Gentle and very sweet',
+  'flavors.e4.name':'Smurf ice cream','flavors.e4.desc':'The children’s favourite',
+
+  'prices.eyebrow':'Prices & pleasure','prices.title':'What costs what',
+  'prices.lead':'Honest prices, no hidden surcharges.',
+  'prices.g1':'From the case','prices.g2':'Craft','prices.g3':'Fridays from Tortenwerk.at',
+  'prices.p1':'Ice cream, one scoop','prices.p2':'Two scoops',
+  'prices.p3':'Premium and special flavours, surcharge',
+  'prices.p4':'Gourmet cone, hand-decorated','prices.p5':'Luxury Déjà Vu cup, with topping',
+  'prices.p6':'Slice of cake','prices.p7':'Premium macaron, one piece',
+  'prices.note':'All prices in euros, statutory charges included. Subject to change.',
+
+  'atelier.filterAria':'Filter the gallery','atelier.fAll':'All','atelier.fIce':'Ice cream',
+  'atelier.fCake':'Cakes','atelier.fRoom':'Interior',
+  'atelier.cap6':'Cakes from Tortenwerk.at','atelier.cap7':'Macarons, fresh every Friday',
+  'atelier.lbAllergens':'Allergens',
   'nav.story':'Our Story','nav.friday':'Friday','nav.flavors':'Our Flavours','nav.craft':'Craft',
   'nav.gallery':'Gallery','nav.visit':'Visit Us','nav.contact':'Contact',
 
@@ -1990,15 +2613,14 @@ en: {
   'story.p3':'A wink turned into a vision. After long consideration, Josip asked: “If I open a gelateria, would you produce exactly the same master ice cream for me?” The friend agreed. With the unconditional backing and support of his family, Josip bought the shop in Feldbach.',
   'story.p4':'As a sign of how deeply they were bound, Josip took on the name of his friend’s gelateria — while the friend, in return, took on Josip’s design logo for his own business.',
   'story.p5':'Today, carried by true friendship, family unity and craftsmanship, Josip is living his dream. A dream you can taste in every single creamy scoop — to the absolute delight of our valued guests in Feldbach.',
-  'story.stat1':'Friendship at the origin','story.stat2':'Flavours daily','story.stat3':'Made in house',
+  'story.stat1':'Friendship at the origin','story.stat3':'Made in house',
   'story.bondTitle':'One name, one logo, one promise',
   'story.bondText':'Josip took his friend’s name — the friend took Josip’s logo. They traded only what mattered.',
   'story.cap1':'Family first — Josip in the window of his shop',
   'story.cap2':'At the door in Feldbach',
   'story.cap3':'Guests on Grazer Straße',
 
-  'flavors.eyebrow':'Our Flavours','flavors.title':'What is in the case today',
-  'flavors.lead':'More than 30 flavours — classics, fruit sorbets and creations you will not find anywhere else. The selection changes with the season.',
+  'flavors.eyebrow':'Our Flavours',
   'flavors.f1.name':'Steirergold','flavors.f1.desc':'Roasted pumpkin seed with Styrian seed oil. Our tribute to the region.',
   'flavors.f2.name':'Déjà Vu','flavors.f2.desc':'Sour cherry with whole fruit. The house flavour we are named after.',
   'flavors.f3.name':'Hazelnut','flavors.f3.desc':'Whole nuts, slowly roasted and freshly ground.',
@@ -2080,6 +2702,8 @@ en: {
   'allergen.L':'Celery','allergen.M':'Mustard','allergen.N':'Sesame','allergen.O':'Sulphites and sulphur dioxide',
   'allergen.P':'Lupin','allergen.R':'Molluscs',
 
+  'visit.fbConsent':'The Facebook feed loads only after you agree. Doing so transfers data to Meta.',
+  'visit.fbLoad':'Load Facebook posts',
   'cookie.title':'Cookies & maps',
   'cookie.text':'We use only technically necessary cookies. Google Maps loads only once you agree. More in our <a href="#datenschutz">privacy policy</a>.',
   'cookie.accept':'Accept all','cookie.essential':'Essential only'
@@ -2087,6 +2711,44 @@ en: {
 
 /* ---------------------------------------------------------- HRVATSKI */
 hr: {
+  'nav.prices':'Cijene',
+  'story.stat2':'Recepata u knjizi','story.ctaFlavors':'Pogledajte naše okuse',
+  'story.bondAria':'Otvorite partnerski obrt u Domašincu na Facebooku',
+
+  'friday.preorder':'Vaša posebna prilika zaslužuje remek-djelo – ekskluzivne torte, makaroni, kapkejkovi i svi ostali ručno rađeni proizvodi iz Tortenwerk.at od sada se mogu unaprijed naručiti direktno kod nas u lokalu za vaše proslave!',
+  'friday.preorderCta':'Naručite sada',
+
+  'flavors.titleA':'Svaki dan drugačiji','flavors.titleB':'izbor u vitrini',
+  'flavors.lead':'Svaki dan uživo biramo 25 svježih okusa u našoj vitrini iz tajne knjige recepata s više od 125 jedinstvenih kreacija. Svratite i otkrijte današnju čaroliju!',
+  'flavors.tally1Num':'25','flavors.tally1':'Okusa uživo svaki dan',
+  'flavors.tally2Num':'125+','flavors.tally2':'Recepata u knjizi',
+  'flavors.tally3Num':'0','flavors.tally3':'Gotovih pasta',
+  'flavors.vitrineCap':'Vitrina ujutro, netom nakon punjenja',
+  'flavors.classicsTitle':'Uvijek u vitrini','flavors.exoticsTitle':'Danas u izmjeni',
+  'flavors.c1.name':'Oreo','flavors.c1.desc':'Keksi lomljeni u vrhnje, ukrašeni cijelim keksima.',
+  'flavors.c2.name':'Kinder Bueno','flavors.c2.desc':'Mliječna krema s lješnjakom i hrskavim vafelom.',
+  'flavors.c3.name':'Ferrero Rocher','flavors.c3.desc':'Tamna čokolada, lješnjak i krokant u slojevima.',
+  'flavors.c4.name':'Raffaello','flavors.c4.desc':'Kokos i badem, svijetao i izrazito kremast.',
+  'flavors.c5.name':'Lješnjak','flavors.c5.desc':'Cijeli lješnjaci, polako prženi i svježe mljeveni.',
+  'flavors.c6.name':'Pistacija','flavors.c6.desc':'Pravi pistacij, bez bojila. Zato je blijed – i zato je dobar.',
+  'flavors.e1.name':'Zmajevo voće','flavors.e1.desc':'Sorbet bez mlijeka',
+  'flavors.e2.name':'Toffifee','flavors.e2.desc':'Karamela i orašasti plod',
+  'flavors.e3.name':'Bijela čokolada','flavors.e3.desc':'Blaga i vrlo slatka',
+  'flavors.e4.name':'Štrumpf sladoled','flavors.e4.desc':'Miljenik djece',
+
+  'prices.eyebrow':'Cijene i užitak','prices.title':'Što koliko košta',
+  'prices.lead':'Poštene cijene, bez skrivenih doplata.',
+  'prices.g1':'Iz vitrine','prices.g2':'Zanat','prices.g3':'Petkom iz Tortenwerk.at',
+  'prices.p1':'Kuglica sladoleda, jedna kuglica','prices.p2':'Dvije kuglice',
+  'prices.p3':'Premium i specijalni okusi, doplata',
+  'prices.p4':'Gourmet kornet, ručno ukrašen','prices.p5':'Luxury Déjà Vu čaša, s prelivom',
+  'prices.p6':'Komad torte','prices.p7':'Premium makaron, jedan komad',
+  'prices.note':'Sve cijene u eurima, uključujući zakonska davanja. Podložno promjenama.',
+
+  'atelier.filterAria':'Filtriraj galeriju','atelier.fAll':'Sve','atelier.fIce':'Sladoled',
+  'atelier.fCake':'Torte','atelier.fRoom':'Ambijent',
+  'atelier.cap6':'Torte iz Tortenwerk.at','atelier.cap7':'Makaroni, svježi svakog petka',
+  'atelier.lbAllergens':'Alergeni',
   'nav.story':'Naša priča','nav.friday':'Petak','nav.flavors':'Naše okuse','nav.craft':'Zanat',
   'nav.gallery':'Galerija','nav.visit':'Posjetite nas','nav.contact':'Kontakt',
 
@@ -2132,15 +2794,14 @@ hr: {
   'story.p3':'Od namigivanja je nastala vizija. Nakon dugog razmišljanja Josip je upitao: „Ako otvorim gelateriju, bi li mi proizvodio točno isti majstorski sladoled?“ Prijatelj je pristao. Uz bezuvjetnu podršku svoje obitelji, Josip je kupio lokal u Feldbachu.',
   'story.p4':'U znak duboke povezanosti Josip je preuzeo ime prijateljeve gelaterije – dok je prijatelj zauzvrat preuzeo Josipov dizajn logotipa za vlastiti obrt.',
   'story.p5':'Danas, noseni pravim prijateljstvom, obiteljskom slogom i zanatskom preciznošću, Josip živi svoj san. San koji se osjeti u svakoj kremastoj kugli – na oduševljenje naših cijenjenih gostiju u Feldbachu.',
-  'story.stat1':'Prijateljstvo na početku','story.stat2':'Okusa dnevno','story.stat3':'Vlastita proizvodnja',
+  'story.stat1':'Prijateljstvo na početku','story.stat3':'Vlastita proizvodnja',
   'story.bondTitle':'Jedno ime, jedan logo, jedno obećanje',
   'story.bondText':'Josip je preuzeo prijateljevo ime – prijatelj je preuzeo Josipov logo. Razmijenili su samo ono što je važno.',
   'story.cap1':'Obitelj na prvom mjestu – Josip na prozoru svog lokala',
   'story.cap2':'Pred vratima u Feldbachu',
   'story.cap3':'Gosti u Grazer Straße',
 
-  'flavors.eyebrow':'Naše okuse','flavors.title':'Što je danas u vitrini',
-  'flavors.lead':'Više od 30 okusa – klasici, voćni sorbeti i kreacije kakve ćete naći samo kod nas. Ponuda se mijenja sa sezonom.',
+  'flavors.eyebrow':'Naše okuse',
   'flavors.f1.name':'Steirergold','flavors.f1.desc':'Pržena bučina sjemenka sa štajerskim bučinim uljem. Naš poklon regiji.',
   'flavors.f2.name':'Déjà Vu','flavors.f2.desc':'Višnja s cijelim plodovima. Kućni okus po kojem nosimo ime.',
   'flavors.f3.name':'Lješnjak','flavors.f3.desc':'Cijeli lješnjaci, polako prženi i svježe mljeveni.',
@@ -2222,6 +2883,8 @@ hr: {
   'allergen.L':'Celer','allergen.M':'Senf','allergen.N':'Sezam','allergen.O':'Sulfiti i sumporov dioksid',
   'allergen.P':'Lupina','allergen.R':'Mekušci',
 
+  'visit.fbConsent':'Facebook objave učitavaju se tek nakon vašeg pristanka. Tada se podaci prenose Meti.',
+  'visit.fbLoad':'Učitaj Facebook objave',
   'cookie.title':'Kolačići i karte',
   'cookie.text':'Koristimo samo tehnički nužne kolačiće. Google Maps učitava se tek nakon vašeg pristanka. Više u <a href="#datenschutz">izjavi o zaštiti podataka</a>.',
   'cookie.accept':'Prihvati sve','cookie.essential':'Samo nužni'
@@ -2252,6 +2915,11 @@ function applyLang(lang){
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
     const val = dict[el.dataset.i18nPh];
     if(val !== undefined) el.placeholder = val;
+  });
+
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{
+    const val = dict[el.dataset.i18nAlt];
+    if(val !== undefined) el.alt = val;
   });
 
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
@@ -2748,6 +3416,67 @@ try{
 }catch(e){}
 
 /* ============================================================
+   FACEBOOK-SEITENPLUGIN
+   Reines iframe — kein Facebook-SDK, kein fb-root, kein
+   Skript von Meta. Dadurch entfällt jedes CORS-Thema, und
+   die Seite bleibt auch ohne Netz funktionsfähig.
+   ============================================================ */
+function loadFacebook(){
+  const box  = document.getElementById('fbFeed');
+  const gate = document.getElementById('fbGate');
+  if(!box || box.querySelector('iframe')) return;
+
+  // Falls das Plugin die /p/-Adresse nicht auflöst, greift die
+  // numerische Seiten-ID als zweiter Versuch (siehe Hinweis unten).
+  const PAGE_URL = CONFIG_INHABER_FB;
+
+  const src = 'https://www.facebook.com/plugins/page.php'
+            + '?href=' + encodeURIComponent(PAGE_URL)
+            + '&tabs=timeline'
+            + '&width=500&height=500'
+            + '&small_header=false'
+            + '&adapt_container_width=true'
+            + '&hide_cover=false'
+            + '&show_facepile=true'
+            + '&lazy=true';
+
+  const frame = document.createElement('iframe');
+  frame.src = src;
+  frame.loading = 'lazy';
+  frame.title = 'Gelateria Déjà Vu auf Facebook';
+  frame.setAttribute('scrolling','no');
+  frame.setAttribute('frameborder','0');
+  frame.setAttribute('allow','clipboard-write; encrypted-media; picture-in-picture; web-share');
+  box.appendChild(frame);
+  if(gate) gate.classList.add('is-gone');
+}
+
+document.getElementById('fbLoad')?.addEventListener('click', ()=>{
+  loadFacebook();
+  try{ localStorage.setItem('dv-fb','1'); }catch(e){}
+});
+document.addEventListener('dv:consent', e=>{
+  if(e.detail === 'all'){ loadFacebook(); try{ localStorage.setItem('dv-fb','1'); }catch(e){} }
+});
+try{
+  if(localStorage.getItem('dv-fb') === '1' || localStorage.getItem('dv-consent') === 'all'){
+    window.addEventListener('load', loadFacebook);
+  }
+}catch(e){}
+
+/* ============================================================
+   DATENSCHUTZ-LINK IM COOKIE-BANNER
+   Der Anker #datenschutz existiert nicht als Sektion — der Text
+   steht im Impressum-Modal. Der Klick wird dorthin umgeleitet.
+   ============================================================ */
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href="#datenschutz"]');
+  if(!a) return;
+  e.preventDefault();
+  openModal();
+});
+
+/* ============================================================
    COOKIE-EINSTELLUNGEN WIDERRUFEN — Pflicht nach DSGVO
    ============================================================ */
 document.getElementById('cookieReset')?.addEventListener('click', ()=>{
@@ -2884,6 +3613,204 @@ function initFinalMotion(){
 }
 
 /* ============================================================
+   PARTNER- UND VORBESTELL-LINKS
+   ============================================================ */
+const partnerLink  = document.getElementById('partnerLink');
+const preorderBtn  = document.getElementById('preorderBtn');
+if(partnerLink) partnerLink.href = SITE.fbPartnerHR;
+if(preorderBtn) preorderBtn.href = SITE.fbTortenwerk;
+document.querySelectorAll('[data-fb="owner"]').forEach(a=> a.href = SITE.fbOwner);
+
+/* ============================================================
+   FREITAGS-SLIDER — GSAP-Crossfade alle 4 Sekunden
+   Pausiert, sobald der Tab im Hintergrund liegt oder die Sektion
+   außerhalb des Sichtfelds ist. Kein Timer läuft ins Leere.
+   ============================================================ */
+function initFridaySlider(){
+  const slider = document.getElementById('fridaySlider');
+  const dotBox = document.getElementById('fridayDots');
+  if(!slider) return;
+
+  const slides = Array.from(slider.querySelectorAll('img'));
+  if(slides.length < 2) return;
+
+  let index = 0, timer = null, visible = true, inView = true;
+  const reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Punkte zur Navigation
+  slides.forEach((_, i)=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-current', String(i === 0));
+    b.setAttribute('aria-label', 'Bild ' + (i+1));
+    b.addEventListener('click', ()=>{ show(i); restart(); });
+    dotBox.appendChild(b);
+  });
+  const dots = Array.from(dotBox.children);
+
+  function show(next){
+    if(next === index) return;
+    const from = slides[index], to = slides[next];
+
+    if(window.gsap && !reduced){
+      gsap.to(from, {opacity:0, duration:1.1, ease:'power2.inOut'});
+      gsap.fromTo(to, {opacity:0, scale:1.04},
+                      {opacity:1, scale:1, duration:1.1, ease:'power2.inOut'});
+    }else{
+      from.style.opacity = '0';
+      to.style.opacity = '1';
+    }
+
+    dots[index].setAttribute('aria-current','false');
+    dots[next].setAttribute('aria-current','true');
+    index = next;
+  }
+
+  function tick(){ show((index + 1) % slides.length); }
+  function start(){ if(!timer && visible && inView && !reduced) timer = setInterval(tick, 4000); }
+  function stop(){ clearInterval(timer); timer = null; }
+  function restart(){ stop(); start(); }
+
+  document.addEventListener('visibilitychange', ()=>{
+    visible = !document.hidden;
+    visible ? start() : stop();
+  });
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{
+      inView = es[0].isIntersecting;
+      inView ? start() : stop();
+    }, {threshold:.15}).observe(slider);
+  }
+
+  start();
+}
+
+/* ============================================================
+   GALERIE-FILTER
+   Nach jedem Filterwechsel müssen die ScrollTrigger neu vermessen
+   werden — sonst hängen die Animationen an alten Positionen.
+   ============================================================ */
+function initFilters(){
+  const bar = document.querySelector('.filters');
+  const grid = document.getElementById('galleryGrid');
+  if(!bar || !grid) return;
+
+  const cells = Array.from(grid.querySelectorAll('.cell'));
+
+  bar.addEventListener('click', e=>{
+    const btn = e.target.closest('button[data-filter]');
+    if(!btn) return;
+
+    const cat = btn.dataset.filter;
+    bar.querySelectorAll('button').forEach(b=> b.setAttribute('aria-pressed', String(b === btn)));
+
+    cells.forEach(c=>{
+      const match = (cat === 'all') || (c.dataset.cat === cat);
+      c.classList.toggle('is-hidden', !match);
+      if(match && window.gsap){
+        gsap.fromTo(c, {opacity:0, y:18}, {opacity:1, y:0, duration:.55, ease:'power2.out'});
+      }
+    });
+
+    if(window.ScrollTrigger) ScrollTrigger.refresh();
+  });
+}
+
+/* ============================================================
+   LIGHTBOX
+   Maus, Touch, Tastatur (Enter, Pfeile, Escape).
+   ============================================================ */
+function initLightbox(){
+  const box   = document.getElementById('lightbox');
+  const img   = document.getElementById('lbImg');
+  const cap   = document.getElementById('lbCap');
+  const all   = document.getElementById('lbAll');
+  const allLb = document.getElementById('lbAllLabel');
+  const grid  = document.getElementById('galleryGrid');
+  if(!box || !grid) return;
+
+  const cells = Array.from(grid.querySelectorAll('.cell[data-lb]'));
+  let at = 0, opener = null;
+
+  function render(i){
+    const c = cells[i];
+    if(!c) return;
+    at = i;
+    img.src = c.dataset.lb;
+    cap.textContent = I18N[currentLang][c.dataset.lbCap] || '';
+    const codes = c.dataset.lbAll;
+    all.hidden = allLb.hidden = !codes;
+    if(codes) all.textContent = codes;
+  }
+
+  function open(i){
+    opener = document.activeElement;
+    render(i);
+    box.hidden = false;
+    requestAnimationFrame(()=> box.classList.add('is-open'));
+    document.body.classList.add('is-locked');
+    document.getElementById('lbClose').focus();
+  }
+  function close(){
+    box.classList.remove('is-open');
+    document.body.classList.remove('is-locked');
+    setTimeout(()=>{ box.hidden = true; }, 400);
+    opener?.focus();
+  }
+  const step = d => render((at + d + cells.length) % cells.length);
+
+  cells.forEach((c,i)=>{
+    // Die Vorher/Nachher-Kachel behält ihren Umschalter: dort öffnet
+    // nur die Lupe, sonst würde man beim Vergleichen ständig die
+    // Lightbox aufreißen.
+    const trigger = c.classList.contains('ba') ? c.querySelector('.cell__zoom') : c;
+    trigger.addEventListener('click', ev=>{
+      if(c.classList.contains('ba')) ev.stopPropagation();
+      open(i);
+    });
+    if(!c.classList.contains('ba')){
+      c.addEventListener('keydown', ev=>{
+        if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); open(i); }
+      });
+    }
+  });
+
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', ()=> step(-1));
+  document.getElementById('lbNext').addEventListener('click', ()=> step(1));
+  box.addEventListener('click', e=>{ if(e.target === box) close(); });
+
+  document.addEventListener('keydown', e=>{
+    if(box.hidden) return;
+    if(e.key === 'Escape')     close();
+    if(e.key === 'ArrowLeft')  step(-1);
+    if(e.key === 'ArrowRight') step(1);
+  });
+}
+
+/* ============================================================
+   REZENSIONS-WIDGET HINTER DEM COOKIE-GATE
+   Fremde Skripte laden erst nach Zustimmung — wie die Karte.
+   ============================================================ */
+function unlockReviewWidget(){
+  const box = document.getElementById('reviewsWidget');
+  if(!box || box.dataset.unlocked) return;
+  box.dataset.unlocked = '1';
+  box.querySelector('[data-i18n="reviews.widgetNote"]')?.remove();
+  // Der eingefügte Anbieter-Code wird hier ausgeführt.
+  box.querySelectorAll('script').forEach(old=>{
+    const fresh = document.createElement('script');
+    Array.from(old.attributes).forEach(a=> fresh.setAttribute(a.name, a.value));
+    fresh.textContent = old.textContent;
+    old.replaceWith(fresh);
+  });
+}
+document.addEventListener('dv:consent', e=>{ if(e.detail === 'all') unlockReviewWidget(); });
+try{ if(localStorage.getItem('dv-consent') === 'all') window.addEventListener('load', unlockReviewWidget); }catch(e){}
+
+/* ============================================================
    START
    ============================================================ */
 let saved = null;
@@ -2897,6 +3824,8 @@ initCursor();
 initBeforeAfter();
 initSticky();
 initForm();
+initFilters();
+initLightbox();
 updateFridayBadge();
 
 window.addEventListener('load', ()=>{
@@ -2905,6 +3834,7 @@ window.addEventListener('load', ()=>{
   initStoryMotion();
   initSection34Motion();
   initFinalMotion();
+  initFridaySlider();
 });
 </script>
 
