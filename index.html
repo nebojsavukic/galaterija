@@ -52,12 +52,12 @@
 <link rel="apple-touch-icon" href="assets/logo.webp">
 
 <!-- Typografie -->
+<link rel="preload" as="image" href="assets/hero-sign-night.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Bibliotheken -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
@@ -96,18 +96,18 @@ ul,ol{list-style:none}
 
   /* Text */
   --cream:#f7f2e8;
-  --muted:rgba(247,242,232,.60);
-  --faint:rgba(247,242,232,.38);
+  --muted:rgba(247,242,232,.74);
+  --faint:rgba(247,242,232,.54);
 
   /* Schrift */
   --f-display:'Fraunces',Georgia,'Times New Roman',serif;
   --f-body:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 
   /* Fluide Typo-Skala */
-  --t-xs:clamp(.68rem,.64rem + .18vw,.76rem);
-  --t-sm:clamp(.82rem,.78rem + .2vw,.92rem);
-  --t-base:clamp(.98rem,.93rem + .28vw,1.12rem);
-  --t-lg:clamp(1.14rem,1.02rem + .55vw,1.42rem);
+  --t-xs:clamp(.72rem,.68rem + .18vw,.79rem);
+  --t-sm:clamp(.88rem,.84rem + .2vw,.97rem);
+  --t-base:clamp(1.04rem,.98rem + .3vw,1.16rem);
+  --t-lg:clamp(1.18rem,1.05rem + .55vw,1.46rem);
   --t-xl:clamp(1.5rem,1.2rem + 1.4vw,2.3rem);
   --t-2xl:clamp(2rem,1.4rem + 2.8vw,3.6rem);
   --t-hero:clamp(2.6rem,1.3rem + 6.4vw,7rem);
@@ -130,7 +130,7 @@ body{
   font-family:var(--f-body);
   font-size:var(--t-base);
   font-weight:400;
-  line-height:1.62;
+  line-height:1.7;
   color:var(--cream);
   background:var(--ink-900);
   -webkit-font-smoothing:antialiased;
@@ -322,8 +322,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 }
 
 .hero__lead{
-  font-size:var(--t-lg);color:var(--muted);font-weight:300;
-  max-width:52ch;line-height:1.6;
+  font-size:var(--t-lg);color:var(--muted);font-weight:400;
+  max-width:46ch;line-height:1.65;
   margin-bottom:clamp(1.8rem,3.4vw,2.8rem);
 }
 
@@ -343,6 +343,13 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .dot{width:7px;height:7px;border-radius:50%;background:var(--raspberry);flex:none;box-shadow:0 0 0 0 rgba(217,27,92,.7);animation:pulse 2.4s infinite}
 .dot.is-open{background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7)}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(217,27,92,0)}100%{box-shadow:0 0 0 0 rgba(217,27,92,0)}}
+
+/* Bewertung im Hero */
+.fact--rating{text-decoration:none;transition:opacity .3s var(--ease)}
+.fact--rating:hover{opacity:.75}
+.fact--rating dd{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.stars--sm{display:flex;gap:2px}
+.stars--sm svg{width:12px;height:12px;fill:var(--gold)}
 
 /* Scroll-Hinweis */
 .hero__scroll{
@@ -448,13 +455,15 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .story__sub{
-  font-size:var(--t-lg);color:var(--gold);font-weight:300;
+  font-size:var(--t-lg);color:var(--gold);font-weight:400;
   font-family:var(--f-display);font-style:italic;letter-spacing:-.01em;
 }
 
 .story__body p{
   color:var(--muted);
-  max-width:60ch;
+  max-width:58ch;
+  font-size:var(--t-lg);
+  line-height:1.68;
   margin-bottom:1.15em;
 }
 .story__body p:last-of-type{margin-bottom:0}
@@ -631,9 +640,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .friday__sub{
   font-family:var(--f-display);font-style:italic;font-weight:300;
   font-size:var(--t-lg);color:var(--cream);letter-spacing:-.01em;
-  margin-bottom:clamp(1.1rem,2.2vw,1.6rem);
+  line-height:1.35;margin-bottom:clamp(1.1rem,2.2vw,1.6rem);
 }
-.friday__text{color:var(--muted);max-width:56ch}
+.friday__text{color:var(--muted);max-width:54ch;font-size:var(--t-lg);line-height:1.66}
 
 .friday__meta{
   display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.6rem);
@@ -688,7 +697,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   font-family:var(--f-display);font-style:italic;font-size:var(--t-lg);
   color:var(--gold);font-weight:300;margin-bottom:clamp(1rem,2vw,1.4rem);
 }
-.atelier__text{color:var(--muted);max-width:62ch}
+.atelier__text{color:var(--muted);max-width:58ch;font-size:var(--t-lg);line-height:1.66}
 
 /* Asymmetrisches Bento */
 .atelier__grid{
@@ -802,7 +811,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   background:linear-gradient(96deg,var(--gold) 10%,var(--vanilla) 52%,var(--gold) 92%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.sorten__text{color:var(--muted);max-width:60ch}
+.sorten__text{color:var(--muted);max-width:58ch;font-size:var(--t-lg);line-height:1.66}
 
 /* Zähler: 25 von 125 */
 .tally{
@@ -860,7 +869,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   box-shadow:0 0 0 1px rgba(247,242,232,.18),0 6px 18px -6px var(--swatch);
 }
 .flavor h3{font-family:var(--f-display);font-size:var(--t-lg);font-weight:500;letter-spacing:-.01em;margin-bottom:.4rem}
-.flavor p{font-size:var(--t-sm);color:var(--muted);line-height:1.5;margin-bottom:.9rem}
+.flavor p{font-size:var(--t-sm);color:var(--muted);line-height:1.6;margin-bottom:.9rem}
 .flavor__all{
   display:inline-block;padding:.28rem .6rem;border-radius:999px;
   border:1px solid var(--line);
@@ -1100,7 +1109,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .review:hover{border-color:rgba(223,183,108,.38);transform:translateY(-4px);background:rgba(255,255,255,.045)}
 .review .stars{margin-bottom:1rem}
 .review__text{
-  font-family:var(--f-display);font-size:var(--t-lg);font-weight:300;
+  font-family:var(--f-display);font-size:var(--t-xl);font-weight:300;
   font-style:italic;line-height:1.45;letter-spacing:-.015em;
   color:var(--cream);margin-bottom:1.3rem;flex:1;
 }
@@ -1373,6 +1382,15 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .cookie__row{display:flex;flex-wrap:wrap;gap:.6rem}
 .cookie .btn{padding:.7rem 1.3rem;font-size:var(--t-xs)}
 
+/* Der Browser überspringt das Layouten von Sektionen, die noch
+   weit außerhalb des Sichtfelds liegen. contain-intrinsic-size
+   gibt ihm dabei eine Platzhalterhöhe, damit die Scrollleiste
+   nicht springt. */
+.story,.reviews,.friday,.sorten,.prices,.atelier,.contact,.map,.footer{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 800px;
+}
+
 /* ============================================================
    20. HILFSKLASSEN
    ============================================================ */
@@ -1457,6 +1475,19 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
         <dt data-i18n="hero.factMadeLabel">Produktion</dt>
         <dd data-i18n="hero.factMadeValue">100 % im eigenen Haus</dd>
       </div>
+      <a class="fact fact--rating" href="#bewertungen">
+        <dt data-i18n="hero.factRatingLabel">Google-Bewertung</dt>
+        <dd>
+          <span class="stars stars--sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          </span>
+          <span data-i18n="hero.factRatingValue">4,9 aus 113</span>
+        </dd>
+      </a>
     </dl>
   </div>
 
@@ -1546,6 +1577,119 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
           <span data-i18n="story.bondText">Josip übernahm den Namen seines Freundes – der Freund übernahm Josips Logo. Getauscht wurde nur, was zählt.</span>
         </span>
       </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     ABSCHNITT 5 — GOOGLE-REZENSIONEN
+     ============================================================ -->
+<section class="reviews" id="bewertungen">
+  <div class="wrap">
+
+    <header class="reviews__head">
+      <p class="eyebrow" data-i18n="reviews.eyebrow">Rezensionen</p>
+      <h2 class="reviews__title" data-anim="blur" data-i18n="reviews.title">Was unsere Gäste sagen</h2>
+      <p class="reviews__lead" data-anim="blur" data-i18n="reviews.lead">Nachzulesen auf Google – unverändert und ungefiltert.</p>
+    </header>
+
+    <div class="score gilt" data-anim="panel">
+      <div class="score__value">
+        <b data-i18n="reviews.rating">4,9</b>
+        <span class="stars" role="img" aria-label="5 / 5">
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </span>
+      </div>
+      <div class="score__meta">
+        <strong data-i18n="reviews.count">113 Rezensionen</strong>
+        <span data-i18n="reviews.scale">von 5 möglichen Sternen</span>
+        <span class="score__g">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/>
+            <path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3C3.7 21.4 7.6 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3z"/>
+            <path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.6 0 3.7 2.6 1.8 6.1l3.8 3C6.5 6.7 9 4.8 12 4.8z"/>
+          </svg>
+          <span data-i18n="reviews.source">Google Bewertungen</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Echte, verifizierte Google-Rezensionen. Wortlaut unverändert
+         übernommen; die Übersetzungen liegen im I18N-Objekt. -->
+    <div class="reviews__grid">
+      <article class="review" data-anim="cell">
+        <span class="stars" role="img" aria-label="5 / 5">
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </span>
+        <p class="review__text" data-i18n="reviews.r1.text">Der beste Eisladen in der Region und ein super freundlicher Besitzer!</p>
+        <div class="review__by">
+          <span class="review__ini" aria-hidden="true">F</span>
+          <span>
+            <b data-i18n="reviews.r1.name">Frank Schoenmaker</b>
+            <span data-i18n="reviews.r1.meta">Google-Rezension</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="review" data-anim="cell">
+        <span class="stars" role="img" aria-label="5 / 5">
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </span>
+        <p class="review__text" data-i18n="reviews.r2.text">Das beste Eis der Stadt!</p>
+        <div class="review__by">
+          <span class="review__ini" aria-hidden="true">M</span>
+          <span>
+            <b data-i18n="reviews.r2.name">Markus Praßl</b>
+            <span data-i18n="reviews.r2.meta">Google-Rezension</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="review" data-anim="cell">
+        <span class="stars" role="img" aria-label="5 / 5">
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </span>
+        <p class="review__text" data-i18n="reviews.r3.text">Top Qualität</p>
+        <div class="review__by">
+          <span class="review__ini" aria-hidden="true">N</span>
+          <span>
+            <b data-i18n="reviews.r3.name">Nathan Fadainville</b>
+            <span data-i18n="reviews.r3.meta">Google-Rezension</span>
+          </span>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============================================================
+         HIER DEN LIVE-WIDGET-CODE VON ELFSIGHT ODER TRUSTINDEX EINSETZEN
+         Das <div> unten ist bereits fertig gestylt. Einfach den
+         Einbettungscode des Anbieters hineinkopieren und den
+         Hinweistext <p> löschen.
+         ============================================================ -->
+    <div class="reviews__widget" id="reviewsWidget">
+      <p data-i18n="reviews.widgetNote">Platz für das Live-Widget der Google-Rezensionen.</p>
+    </div>
+
+    <div class="reviews__actions">
+      <a class="btn btn--ghost" href="#kontakt" data-i18n="reviews.cta">Selbst vorbeikommen</a>
     </div>
 
   </div>
@@ -1879,119 +2023,6 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       </figure>
 
     </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     ABSCHNITT 5 — GOOGLE-REZENSIONEN
-     ============================================================ -->
-<section class="reviews" id="bewertungen">
-  <div class="wrap">
-
-    <header class="reviews__head">
-      <p class="eyebrow" data-i18n="reviews.eyebrow">Rezensionen</p>
-      <h2 class="reviews__title" data-anim="blur" data-i18n="reviews.title">Was unsere Gäste sagen</h2>
-      <p class="reviews__lead" data-anim="blur" data-i18n="reviews.lead">Nachzulesen auf Google – unverändert und ungefiltert.</p>
-    </header>
-
-    <div class="score gilt" data-anim="panel">
-      <div class="score__value">
-        <b data-i18n="reviews.rating">4,9</b>
-        <span class="stars" role="img" aria-label="5 / 5">
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-        </span>
-      </div>
-      <div class="score__meta">
-        <strong data-i18n="reviews.count">113 Rezensionen</strong>
-        <span data-i18n="reviews.scale">von 5 möglichen Sternen</span>
-        <span class="score__g">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/>
-            <path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3C3.7 21.4 7.6 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3z"/>
-            <path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.6 0 3.7 2.6 1.8 6.1l3.8 3C6.5 6.7 9 4.8 12 4.8z"/>
-          </svg>
-          <span data-i18n="reviews.source">Google Bewertungen</span>
-        </span>
-      </div>
-    </div>
-
-    <!-- Echte, verifizierte Google-Rezensionen. Wortlaut unverändert
-         übernommen; die Übersetzungen liegen im I18N-Objekt. -->
-    <div class="reviews__grid">
-      <article class="review" data-anim="cell">
-        <span class="stars" role="img" aria-label="5 / 5">
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-        </span>
-        <p class="review__text" data-i18n="reviews.r1.text">Der beste Eisladen in der Region und ein super freundlicher Besitzer!</p>
-        <div class="review__by">
-          <span class="review__ini" aria-hidden="true">F</span>
-          <span>
-            <b data-i18n="reviews.r1.name">Frank Schoenmaker</b>
-            <span data-i18n="reviews.r1.meta">Google-Rezension</span>
-          </span>
-        </div>
-      </article>
-
-      <article class="review" data-anim="cell">
-        <span class="stars" role="img" aria-label="5 / 5">
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-        </span>
-        <p class="review__text" data-i18n="reviews.r2.text">Das beste Eis der Stadt!</p>
-        <div class="review__by">
-          <span class="review__ini" aria-hidden="true">M</span>
-          <span>
-            <b data-i18n="reviews.r2.name">Markus Praßl</b>
-            <span data-i18n="reviews.r2.meta">Google-Rezension</span>
-          </span>
-        </div>
-      </article>
-
-      <article class="review" data-anim="cell">
-        <span class="stars" role="img" aria-label="5 / 5">
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-        </span>
-        <p class="review__text" data-i18n="reviews.r3.text">Top Qualität</p>
-        <div class="review__by">
-          <span class="review__ini" aria-hidden="true">N</span>
-          <span>
-            <b data-i18n="reviews.r3.name">Nathan Fadainville</b>
-            <span data-i18n="reviews.r3.meta">Google-Rezension</span>
-          </span>
-        </div>
-      </article>
-    </div>
-
-    <!-- ============================================================
-         HIER DEN LIVE-WIDGET-CODE VON ELFSIGHT ODER TRUSTINDEX EINSETZEN
-         Das <div> unten ist bereits fertig gestylt. Einfach den
-         Einbettungscode des Anbieters hineinkopieren und den
-         Hinweistext <p> löschen.
-         ============================================================ -->
-    <div class="reviews__widget" id="reviewsWidget">
-      <p data-i18n="reviews.widgetNote">Platz für das Live-Widget der Google-Rezensionen.</p>
-    </div>
-
-    <div class="reviews__actions">
-      <a class="btn btn--ghost" href="#kontakt" data-i18n="reviews.cta">Selbst vorbeikommen</a>
-    </div>
-
   </div>
 </section>
 
@@ -2419,6 +2450,7 @@ de: {
   'hero.factHoursLabel':'Heute geöffnet','hero.factFlavorsLabel':'Sorten in der Vitrine',
   'hero.factFlavorsValue':'über 30, täglich wechselnd',
   'hero.factMadeLabel':'Produktion','hero.factMadeValue':'100 % im eigenen Haus',
+  'hero.factRatingLabel':'Google-Bewertung','hero.factRatingValue':'4,9 aus 113',
   'hero.scroll':'Weiter','hero.openNow':'Jetzt geöffnet','hero.closedNow':'Gerade geschlossen',
 
   'story.eyebrow':'Die Story',
@@ -2600,6 +2632,7 @@ en: {
   'hero.factHoursLabel':'Open today','hero.factFlavorsLabel':'Flavours in the case',
   'hero.factFlavorsValue':'30+, changing daily',
   'hero.factMadeLabel':'Production','hero.factMadeValue':'100 % made in house',
+  'hero.factRatingLabel':'Google rating','hero.factRatingValue':'4.9 from 113',
   'hero.scroll':'Scroll','hero.openNow':'Open now','hero.closedNow':'Currently closed',
 
   'story.eyebrow':'Our Story',
@@ -2781,6 +2814,7 @@ hr: {
   'hero.factHoursLabel':'Danas otvoreno','hero.factFlavorsLabel':'Okusa u vitrini',
   'hero.factFlavorsValue':'više od 30, mijenjaju se svaki dan',
   'hero.factMadeLabel':'Proizvodnja','hero.factMadeValue':'100 % u vlastitoj kući',
+  'hero.factRatingLabel':'Google ocjena','hero.factRatingValue':'4,9 od 113',
   'hero.scroll':'Dalje','hero.openNow':'Sada otvoreno','hero.closedNow':'Trenutno zatvoreno',
 
   'story.eyebrow':'Naša priča',
@@ -3031,6 +3065,37 @@ cookieBox.querySelectorAll('[data-cookie]').forEach(btn=>{
    Bewusst sparsam: adaptive Partikelzahl, gedeckelte Pixeldichte,
    Pause bei verstecktem Tab. Läuft auch auf älteren Telefonen ruhig.
    ============================================================ */
+/* Three.js wiegt rund 580 KB. Auf einem Handy im Mobilfunknetz ist das
+   der teuerste Posten der ganzen Seite — für einen Effekt, den man dort
+   kaum sieht. Deshalb wird die Bibliothek nur nachgeladen, wenn Bildschirm,
+   Prozessor und Datentarif es hergeben. Sonst bleibt der Hero einfach
+   ohne Partikel: das Foto und die Typografie tragen ihn ohnehin. */
+function loadParticlesIfWorthwhile(){
+  if(window.__dvParticles) return;              // schon geladen
+  const reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection?.saveData === true;
+  const slowNet  = /^(2g|slow-2g)$/.test(navigator.connection?.effectiveType || '');
+  const narrow   = window.innerWidth < 900;
+
+  if(reduced || saveData || slowNet || narrow) return;
+
+  window.__dvParticles = true;
+  const tag = document.createElement('script');
+  tag.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  tag.async = true;
+  tag.onload = initParticles;
+  tag.onerror = ()=>{ window.__dvParticles = false; };
+  document.head.appendChild(tag);
+}
+
+/* Wer das Fenster erst schmal hat und dann aufzieht, bekommt die
+   Partikel nachträglich — statt bis zum Neuladen ohne dazustehen. */
+let widenTimer;
+window.addEventListener('resize', ()=>{
+  clearTimeout(widenTimer);
+  widenTimer = setTimeout(loadParticlesIfWorthwhile, 400);
+}, {passive:true});
+
 function initParticles(){
   const canvas = document.getElementById('hero-canvas');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3038,7 +3103,7 @@ function initParticles(){
 
   const isSmall = window.innerWidth < 768;
   const isWeak = (navigator.hardwareConcurrency || 4) <= 4;
-  const COUNT = isSmall ? 260 : (isWeak ? 480 : 760);
+  const COUNT = isSmall ? 260 : (isWeak ? 620 : 1100);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(58, window.innerWidth/window.innerHeight, 0.1, 100);
@@ -3096,11 +3161,11 @@ function initParticles(){
   geo.setAttribute('color',    new THREE.BufferAttribute(colors,3));
 
   const mat = new THREE.PointsMaterial({
-    size: isSmall ? .34 : .27,
+    size: isSmall ? .34 : .36,
     map: tex,
     vertexColors: true,
     transparent: true,
-    opacity: .85,
+    opacity: .95,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     sizeAttenuation: true
@@ -3829,7 +3894,7 @@ initLightbox();
 updateFridayBadge();
 
 window.addEventListener('load', ()=>{
-  initParticles();
+  loadParticlesIfWorthwhile();
   initHeroMotion();
   initStoryMotion();
   initSection34Motion();
