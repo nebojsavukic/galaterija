@@ -9,14 +9,15 @@
 <title>Gelateria Déjà Vu – Das beste Eis der Region | Feldbach</title>
 <meta name="description" content="Handgerührtes Eis aus eigener Produktion in Feldbach. Über 30 Sorten, Gourmet-Waffeln und Eistorten. Grazer Straße 16, täglich 11:30–19:00 Uhr.">
 <meta name="author" content="Gelateria Déjà Vu – Josip Barbaš">
-<link rel="canonical" href="https://gelateria-dejavu.at/">
+<link rel="canonical" href="https://nebojsavukic.github.io/galaterija/">
 
 <!-- Open Graph / Social -->
 <meta property="og:type" content="business.business">
 <meta property="og:site_name" content="Gelateria Déjà Vu">
 <meta property="og:title" content="Gelateria Déjà Vu – Das beste Eis der Region">
 <meta property="og:description" content="Handgerührtes Eis aus eigener Produktion in Feldbach. Über 30 Sorten, täglich frisch.">
-<meta property="og:image" content="assets/hero-sign-night.webp">
+<meta property="og:image" content="https://nebojsavukic.github.io/galaterija/assets/hero-sign-night.webp">
+<meta property="og:url" content="https://nebojsavukic.github.io/galaterija/">
 <meta property="og:locale" content="de_AT">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="hr_HR">
@@ -28,7 +29,8 @@
   "@context": "https://schema.org",
   "@type": "IceCreamShop",
   "name": "Gelateria Déjà Vu",
-  "image": "assets/hero-sign-night.webp",
+  "image": "https://nebojsavukic.github.io/galaterija/assets/hero-sign-night.webp",
+  "url": "https://nebojsavukic.github.io/galaterija/",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Grazer Straße 16",
@@ -84,7 +86,6 @@ ul,ol{list-style:none}
   --ink-900:#06060a;
   --ink-800:#0b0b12;
   --ink-700:#12121b;
-  --ink-600:#1a1a26;
   --line:rgba(223,183,108,.16);
   --line-soft:rgba(247,242,232,.09);
 
@@ -115,7 +116,6 @@ ul,ol{list-style:none}
   /* Raster */
   --pad-x:clamp(1.25rem,5vw,5.5rem);
   --wrap:1320px;
-  --gap:clamp(1.5rem,3vw,3rem);
   --sec-y:clamp(4.5rem,10vw,9rem);
 
   /* Bewegung */
@@ -174,7 +174,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   position:fixed;top:0;left:0;right:0;z-index:100;
   display:flex;align-items:center;justify-content:space-between;
   gap:1rem;
-  padding:clamp(.85rem,1.6vw,1.4rem) var(--pad-x);
+  padding:clamp(.7rem,1.4vw,1.1rem) var(--pad-x);
+  min-height:72px;max-height:92px;
   transition:background .4s var(--ease),backdrop-filter .4s var(--ease),border-color .4s var(--ease),padding .4s var(--ease);
   border-bottom:1px solid transparent;
 }
@@ -183,12 +184,18 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   backdrop-filter:blur(18px) saturate(140%);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   border-bottom-color:var(--line);
-  padding-block:clamp(.6rem,1.1vw,.9rem);
+  padding-block:clamp(.55rem,1vw,.8rem);
+  max-height:80px;
 }
 .nav__brand{display:flex;align-items:center;gap:.7rem;flex:none}
 .nav__mark{
-  width:clamp(38px,4.4vw,50px);aspect-ratio:1;border-radius:50%;
-  object-fit:cover;
+  width:48px;height:48px;
+  min-width:48px;min-height:48px;
+  max-width:48px;max-height:48px;
+  flex:0 0 48px;align-self:center;
+  aspect-ratio:1;border-radius:50%;
+  object-fit:contain;        /* nichts verzerren, nichts beschneiden */
+  background:#0b0b12;
   box-shadow:0 0 0 1px rgba(223,183,108,.4),0 0 26px rgba(223,183,108,.22);
 }
 .nav__word{display:flex;flex-direction:column;line-height:1}
@@ -200,6 +207,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   font-size:var(--t-sm);font-weight:500;letter-spacing:.02em;color:var(--muted);
   position:relative;padding-block:.3rem;transition:color .3s var(--ease);
 }
+.nav__cta{display:none}
 .nav__links a::after{
   content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
   background:var(--gold);transform:scaleX(0);transform-origin:right;
@@ -257,16 +265,47 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   .nav__brand,.nav__side{position:relative;z-index:2}
   .nav__links{
     position:fixed;inset:0;z-index:1;
-    flex-direction:column;justify-content:center;gap:1.35rem;
+    flex-direction:column;justify-content:flex-start;gap:1.1rem;
     padding:5.5rem var(--pad-x) calc(2rem + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling:touch;
     overflow-y:auto;overscroll-behavior:contain;
     background:rgba(6,6,10,.985);
     backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
     opacity:0;visibility:hidden;
     transition:opacity .4s var(--ease),visibility .4s;
   }
-  .nav__links a{font-family:var(--f-display);font-size:var(--t-xl);color:var(--cream);padding-block:.15rem}
-  .nav__links a::after{display:none}
+  /* Sichere Zentrierung: nur wenn Platz uebrig ist. */
+  .nav__links > *:first-child{margin-top:auto}
+  .nav__links > *:last-child{margin-bottom:auto}
+
+  .nav__links a{
+    font-family:var(--f-display);font-size:var(--t-xl);
+    color:var(--cream);padding-block:.2rem;
+    display:flex;align-items:baseline;gap:.9rem;
+  }
+  .nav__cta{display:none}
+.nav__links a::after{display:none}
+  /* Durchnummeriert: man sieht auf einen Blick, wie viele Punkte es gibt
+     und ob unten noch etwas kommt. */
+  .nav__links a::before{
+    content:counter(navitem,decimal-leading-zero);
+    counter-increment:navitem;
+    font-family:var(--f-body);font-size:var(--t-xs);font-weight:600;
+    letter-spacing:.14em;color:var(--gold);opacity:.65;
+  }
+  .nav__links{counter-reset:navitem}
+
+  /* Anrufen direkt aus dem Menue — auf dem Telefon der haeufigste Wunsch. */
+  .nav__cta{
+    display:flex!important;align-items:center;justify-content:center;gap:.6rem;
+    margin-top:1.4rem;padding:.95rem 1.4rem;border-radius:999px;
+    background:linear-gradient(105deg,var(--gold),var(--gold-lit) 48%,var(--gold));
+    color:var(--ink-900)!important;
+    font-family:var(--f-body)!important;font-size:var(--t-sm)!important;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .nav__cta::before{display:none}
+
   .nav.is-open .nav__links{opacity:1;visibility:visible}
 
   /* Die Sticky-Leiste würde sonst über dem offenen Menü liegen. */
@@ -276,7 +315,20 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
 @media (max-width:400px){
   .nav__word span{display:none}
-  .nav__mark{width:36px}
+  .nav__mark{
+    width:40px;height:40px;
+    min-width:40px;min-height:40px;
+    max-width:40px;max-height:40px;
+    flex:0 0 40px;
+  }
+}
+
+/* Querformat und kleine Displays: die Liste muss vollstaendig
+   sichtbar bleiben, notfalls kompakter. */
+@media (max-width:900px) and (max-height:620px){
+  .nav__links{gap:.55rem;padding-top:4.2rem}
+  .nav__links a{font-size:var(--t-lg)}
+  .nav__cta{margin-top:.9rem;padding:.75rem 1.2rem}
 }
 
 /* ============================================================
@@ -1223,12 +1275,31 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 .info__actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:clamp(1.4rem,2.8vw,2rem)}
 
 /* Facebook-Seitenplugin */
+.fbfeed__head{margin-top:clamp(1.8rem,3.4vw,2.4rem);margin-bottom:.9rem}
 .fbfeed{
-  position:relative;margin-top:clamp(1.6rem,3vw,2.2rem);
-  min-height:220px;border-radius:16px;overflow:hidden;
+  position:relative;
+  min-height:200px;border-radius:16px;overflow:hidden;
   border:1px solid var(--line-soft);background:var(--ink-700);
+  max-width:100%;
 }
-.fbfeed iframe{width:100%;height:500px;border:0;display:block;overflow:hidden}
+/* Die Hoehe folgt dem Inhalt, nicht einer festen Zahl — sonst bleibt
+   bei blockiertem Plugin ein halber Bildschirm leer stehen. */
+.fbfeed iframe{width:100%;max-width:100%;border:0;display:block;overflow:hidden}
+.fbfeed__fallback{
+  display:grid;place-items:center;text-align:center;gap:1rem;
+  padding:clamp(1.4rem,3vw,2rem);
+}
+.fbfeed__fallback p{font-size:var(--t-sm);color:var(--muted);max-width:40ch}
+.fbfeed__fallback[hidden]{display:none}
+.fbfeed__link{
+  display:inline-flex;align-items:center;gap:.5rem;
+  margin-top:.9rem;padding-block:.5rem;
+  font-size:var(--t-sm);color:var(--gold);
+  border-bottom:1px solid rgba(223,183,108,.35);
+  transition:color .3s var(--ease),border-color .3s var(--ease);
+}
+.fbfeed__link:hover{color:var(--gold-lit);border-color:var(--gold)}
+.fbfeed__link::after{content:"↗";font-size:.9em}
 .fbfeed__gate{
   position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;
   padding:clamp(1.2rem,3vw,2rem);
@@ -1303,6 +1374,25 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 @media (max-width:900px){body{padding-bottom:0}}
 
 /* ============================================================
+   17b. ABSCHLUSS VOR DER KARTE
+   ============================================================ */
+.outro{
+  position:relative;text-align:center;
+  padding-block:clamp(3.5rem,8vw,6rem);
+  background:
+    radial-gradient(70% 100% at 50% 0%,rgba(223,183,108,.10) 0%,transparent 62%),
+    var(--ink-900);
+  border-top:1px solid var(--line-soft);
+}
+.outro__inner{display:flex;flex-direction:column;align-items:center;gap:clamp(.8rem,1.8vw,1.2rem)}
+.outro__title{
+  font-size:var(--t-2xl);font-weight:300;letter-spacing:-.03em;max-width:18ch;
+  font-variation-settings:'SOFT' 40,'WONK' 1;
+}
+.outro__lead{color:var(--muted);max-width:44ch}
+.outro__actions{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:clamp(.8rem,2vw,1.4rem)}
+
+/* ============================================================
    18. ABSCHNITT 7 — KARTE, FOOTER, IMPRESSUM
    ============================================================ */
 .map{position:relative;height:clamp(300px,45vh,460px);background:var(--ink-700);overflow:hidden;border-top:1px solid var(--line)}
@@ -1323,7 +1413,15 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 }
 @media (min-width:760px){.footer__grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
 .footer__brand{display:flex;flex-direction:column;gap:1rem;max-width:38ch}
-.footer__brand img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1px rgba(223,183,108,.4)}
+.footer__brand img{
+  width:56px;height:56px;
+  min-width:56px;min-height:56px;
+  max-width:56px;max-height:56px;
+  flex:0 0 56px;align-self:flex-start;
+  aspect-ratio:1;object-fit:contain;
+  background:#0b0b12;
+  border-radius:50%;box-shadow:0 0 0 1px rgba(223,183,108,.4);
+}
 .footer__brand p{font-size:var(--t-sm);color:var(--muted)}
 .footer h4{
   font-family:var(--f-body);font-size:var(--t-xs);font-weight:700;
@@ -1439,6 +1537,28 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
   contain-intrinsic-size:auto 420px;
 }
 
+/* Mindestgroesse fuer Tippziele: 44 x 44 px nach WCAG 2.5.8.
+   Die Punkte des Sliders sind sieben Pixel gross — sichtbar
+   soll das so bleiben, treffen muss man sie trotzdem koennen. */
+.slider__dots button,
+.lang button,
+.social a,
+.modal__close,
+.cell__zoom,
+.filters button{position:relative}
+.slider__dots button::after,
+.lang button::after,
+.social a::after,
+.modal__close::after,
+.cell__zoom::after,
+.filters button::after{
+  content:"";position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:max(100%,44px);height:max(100%,44px);
+  border-radius:inherit;
+}
+.slider__dots{gap:.75rem}
+
 /* ============================================================
    20. HILFSKLASSEN
    ============================================================ */
@@ -1455,7 +1575,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
      ============================================================ -->
 <header class="nav" id="nav">
   <a class="nav__brand" href="#hero" aria-label="Gelateria Déjà Vu – Startseite">
-    <img class="nav__mark" src="assets/logo.webp" alt="" width="50" height="50">
+    <img class="nav__mark" src="assets/logo.webp" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:50%;object-fit:contain">
     <span class="nav__word">
       <b>Déjà Vu</b>
       <span>Gelateria · Feldbach</span>
@@ -1470,6 +1590,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     <a href="#handwerk" data-i18n="nav.craft">Handwerk</a>
     <a href="#besuch"   data-i18n="nav.visit">Besuch uns</a>
     <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+    <a class="nav__cta" href="tel:+436643912045" data-i18n="visit.call">Anrufen</a>
   </nav>
 
   <div class="nav__side">
@@ -1493,7 +1614,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
      ============================================================ -->
 <section class="hero" id="hero">
   <div class="hero__photo" aria-hidden="true">
-    <img src="assets/hero-sign-night.webp" alt="" id="heroPhoto" fetchpriority="high">
+    <img src="assets/hero-sign-night.webp" id="heroPhoto" fetchpriority="high" alt="" width="850" height="549">
   </div>
   <div class="hero__veil" aria-hidden="true"></div>
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
@@ -1598,19 +1719,19 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     <!-- Rechte Spalte: Bento -->
     <div class="bento">
       <figure class="tile tile--hero tile--family" data-anim="tile">
-        <img src="assets/family-window.webp" alt="" loading="lazy" decoding="async" srcset="assets/family-window-sm.webp 480w, assets/family-window.webp 1400w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/family-window.webp" loading="lazy" decoding="async" srcset="assets/family-window-sm.webp 480w, assets/family-window.webp 1400w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.family" alt="" width="1400" height="1050">
         <span class="tile__frame" aria-hidden="true"></span>
         <figcaption data-i18n="story.cap1">Familie zuerst – Josip im eigenen Lokal</figcaption>
       </figure>
 
       <figure class="tile tile--half" data-anim="tile">
-        <img src="assets/owner-mascot.webp" alt="" loading="lazy" decoding="async" srcset="assets/owner-mascot-sm.webp 480w, assets/owner-mascot.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/owner-mascot.webp" loading="lazy" decoding="async" srcset="assets/owner-mascot-sm.webp 480w, assets/owner-mascot.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.mascot" alt="" width="1000" height="1333">
         <span class="tile__frame" aria-hidden="true"></span>
         <figcaption data-i18n="story.cap2">Vor der Tür in Feldbach</figcaption>
       </figure>
 
       <figure class="tile tile--half" data-anim="tile">
-        <img src="assets/shopfront-day.webp" alt="" loading="lazy" decoding="async" srcset="assets/shopfront-day-sm.webp 480w, assets/shopfront-day.webp 720w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/shopfront-day.webp" loading="lazy" decoding="async" srcset="assets/shopfront-day-sm.webp 480w, assets/shopfront-day.webp 720w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.shopfront" alt="" width="720" height="960">
         <span class="tile__frame" aria-hidden="true"></span>
         <figcaption data-i18n="story.cap3">Gäste an der Grazer Straße</figcaption>
       </figure>
@@ -1782,9 +1903,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
     <figure class="friday__figure gilt" data-anim="clear">
       <div class="slider" id="fridaySlider">
-        <img src="assets/friday-torte.webp"    alt="" fetchpriority="high" decoding="async" srcset="assets/friday-torte-sm.webp 480w, assets/friday-torte.webp 900w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
-        <img src="assets/friday-macarons.webp" alt="" loading="lazy" decoding="async" srcset="assets/friday-macarons-sm.webp 480w, assets/friday-macarons.webp 900w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
-        <img src="assets/friday-cupcakes.webp" alt="" loading="lazy" decoding="async" srcset="assets/friday-cupcakes-sm.webp 480w, assets/friday-cupcakes.webp 900w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/friday-torte.webp"    fetchpriority="high" decoding="async" srcset="assets/friday-torte-sm.webp 480w, assets/friday-torte.webp 900w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.torte" alt="" width="900" height="1124">
+        <img src="assets/friday-macarons.webp" loading="lazy" decoding="async" srcset="assets/friday-macarons-sm.webp 480w, assets/friday-macarons.webp 900w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.macarons" alt="" width="900" height="1125">
+        <img src="assets/friday-cupcakes.webp" loading="lazy" decoding="async" srcset="assets/friday-cupcakes-sm.webp 480w, assets/friday-cupcakes.webp 900w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.cupcakes" alt="" width="900" height="1125">
         <div class="slider__dots" id="fridayDots" role="tablist" aria-label="Bildauswahl"></div>
       </div>
       <figcaption class="friday__stamp">
@@ -1818,16 +1939,16 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     </header>
 
     <figure class="vitrine" data-anim="clear">
-      <img src="assets/vitrine-morning.webp" data-i18n-alt="flavors.vitrineCap" alt="Die Vitrine am Vormittag, kurz nach dem Befüllen" loading="lazy" decoding="async">
+      <img src="assets/vitrine-morning.webp" loading="lazy" decoding="async" data-i18n-alt="flavors.vitrineCap" alt="" width="1800" height="1052">
       <figcaption data-i18n="flavors.vitrineCap">Die Vitrine am Vormittag, kurz nach dem Befüllen</figcaption>
     </figure>
 
     <!-- Sechs Klassiker, die immer da sind -->
-    <h3 class="eyebrow" style="margin-bottom:1.2rem" data-i18n="flavors.classicsTitle">Immer in der Vitrine</h3>
+    <p class="eyebrow" style="margin-bottom:1.2rem" data-i18n="flavors.classicsTitle">Immer in der Vitrine</p>
     <div class="classics">
 
       <article class="flavor" data-anim="cell">
-        <img src="assets/flavor-dejavu.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-dejavu-sm.webp 480w, assets/flavor-dejavu.webp 820w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-dejavu.webp" loading="lazy" decoding="async" srcset="assets/flavor-dejavu-sm.webp 480w, assets/flavor-dejavu.webp 820w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.dejavu" alt="" width="820" height="1093">
         <span class="flavor__veil" aria-hidden="true"></span>
         <div class="flavor__body">
           <h3 data-i18n="flavors.c1.name">Déjà Vu</h3>
@@ -1837,7 +1958,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       </article>
 
       <article class="flavor" data-anim="cell">
-        <img src="assets/flavor-kinderbueno.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-kinderbueno-sm.webp 480w, assets/flavor-kinderbueno.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-kinderbueno.webp" loading="lazy" decoding="async" srcset="assets/flavor-kinderbueno-sm.webp 480w, assets/flavor-kinderbueno.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.kinderbueno" alt="" width="1000" height="1333">
         <span class="flavor__veil" aria-hidden="true"></span>
         <div class="flavor__body">
           <h3 data-i18n="flavors.c2.name">Kinder Bueno</h3>
@@ -1847,7 +1968,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       </article>
 
       <article class="flavor" data-anim="cell">
-        <img src="assets/flavor-haselnuss.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-haselnuss-sm.webp 480w, assets/flavor-haselnuss.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-haselnuss.webp" loading="lazy" decoding="async" srcset="assets/flavor-haselnuss-sm.webp 480w, assets/flavor-haselnuss.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.haselnuss" alt="" width="1100" height="1467">
         <span class="flavor__veil" aria-hidden="true"></span>
         <div class="flavor__body">
           <h3 data-i18n="flavors.c3.name">Haselnuss</h3>
@@ -1857,7 +1978,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       </article>
 
       <article class="flavor" data-anim="cell">
-        <img src="assets/flavor-stracciatella.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-stracciatella-sm.webp 480w, assets/flavor-stracciatella.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-stracciatella.webp" loading="lazy" decoding="async" srcset="assets/flavor-stracciatella-sm.webp 480w, assets/flavor-stracciatella.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.stracciatella" alt="" width="1000" height="1333">
         <span class="flavor__veil" aria-hidden="true"></span>
         <div class="flavor__body">
           <h3 data-i18n="flavors.c4.name">Stracciatella</h3>
@@ -1867,7 +1988,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       </article>
 
       <article class="flavor" data-anim="cell">
-        <img src="assets/flavor-oreo.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-oreo-sm.webp 480w, assets/flavor-oreo.webp 950w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-oreo.webp" loading="lazy" decoding="async" srcset="assets/flavor-oreo-sm.webp 480w, assets/flavor-oreo.webp 950w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.oreo" alt="" width="950" height="1267">
         <span class="flavor__veil" aria-hidden="true"></span>
         <div class="flavor__body">
           <h3 data-i18n="flavors.c5.name">Oreo</h3>
@@ -1877,7 +1998,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       </article>
 
       <article class="flavor" data-anim="cell">
-        <img src="assets/flavor-matcha.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-matcha-sm.webp 480w, assets/flavor-matcha.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-matcha.webp" loading="lazy" decoding="async" srcset="assets/flavor-matcha-sm.webp 480w, assets/flavor-matcha.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.matcha" alt="" width="1000" height="1333">
         <span class="flavor__veil" aria-hidden="true"></span>
         <div class="flavor__body">
           <h3 data-i18n="flavors.c6.name">Matcha Zen</h3>
@@ -1889,29 +2010,29 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     </div>
 
     <!-- Wechselnde Exoten -->
-    <h3 class="eyebrow" style="margin-bottom:1.2rem" data-i18n="flavors.exoticsTitle">Heute im Wechsel</h3>
+    <p class="eyebrow" style="margin-bottom:1.2rem" data-i18n="flavors.exoticsTitle">Heute im Wechsel</p>
     <div class="exotics">
 
       <article class="exotic" style="--swatch:#4a9d7a" data-anim="cell">
-        <img src="assets/flavor-schokomint.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-schokomint-sm.webp 480w, assets/flavor-schokomint.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-schokomint.webp" loading="lazy" decoding="async" srcset="assets/flavor-schokomint-sm.webp 480w, assets/flavor-schokomint.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.schokomint" alt="" width="1000" height="1333">
         <b data-i18n="flavors.e1.name">Schoko-Minze</b>
         <span data-i18n="flavors.e1.desc">Frisch und dunkel zugleich</span>
       </article>
 
       <article class="exotic" style="--swatch:#d91b5c" data-anim="cell">
-        <img src="assets/flavor-drachenfrucht.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-drachenfrucht-sm.webp 480w, assets/flavor-drachenfrucht.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-drachenfrucht.webp" loading="lazy" decoding="async" srcset="assets/flavor-drachenfrucht-sm.webp 480w, assets/flavor-drachenfrucht.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.drachenfrucht" alt="" width="1100" height="1467">
         <b data-i18n="flavors.e2.name">Drachenfrucht</b>
         <span data-i18n="flavors.e2.desc">Sorbet ohne Milch</span>
       </article>
 
       <article class="exotic" style="--swatch:#93a25b" data-anim="cell">
-        <img src="assets/flavor-pistazie.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-pistazie-sm.webp 480w, assets/flavor-pistazie.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-pistazie.webp" loading="lazy" decoding="async" srcset="assets/flavor-pistazie-sm.webp 480w, assets/flavor-pistazie.webp 1000w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.pistazie" alt="" width="1000" height="1333">
         <b data-i18n="flavors.e3.name">Pistazie & Schokolade</b>
         <span data-i18n="flavors.e3.desc">Ohne Farbstoff, deshalb blass</span>
       </article>
 
       <article class="exotic" style="--swatch:#4bb8e0" data-anim="cell">
-        <img src="assets/flavor-blue-smarties.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-blue-smarties-sm.webp 480w, assets/flavor-blue-smarties.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-blue-smarties.webp" loading="lazy" decoding="async" srcset="assets/flavor-blue-smarties-sm.webp 480w, assets/flavor-blue-smarties.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.blue" alt="" width="1100" height="1467">
         <b data-i18n="flavors.e4.name">Schlumpfeis</b>
         <span data-i18n="flavors.e4.desc">Der Liebling der Kinder</span>
       </article>
@@ -2024,8 +2145,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       <!-- Kachel 1 — Vorher/Nachher: Skizze wird Wandbild -->
       <figure class="cell cell--ba ba" id="baTile" tabindex="0" role="button" aria-pressed="false" data-anim="cell"
         data-cat="ambiente" data-lb="assets/mural-wide.webp" data-lb-cap="atelier.cap1" data-lb-all="">
-        <img class="ba__before" src="assets/mural-artist.webp" alt="" loading="lazy" decoding="async" srcset="assets/mural-artist-sm.webp 480w, assets/mural-artist.webp 1500w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
-        <img class="ba__after"  src="assets/mural-wide.webp"   alt="" loading="lazy" decoding="async" srcset="assets/mural-wide-sm.webp 480w, assets/mural-wide.webp 1500w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img class="ba__before" src="assets/mural-artist.webp" loading="lazy" decoding="async" srcset="assets/mural-artist-sm.webp 480w, assets/mural-artist.webp 1500w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.muralBefore" alt="" width="1500" height="1125">
+        <img class="ba__after"  src="assets/mural-wide.webp"   loading="lazy" decoding="async" srcset="assets/mural-wide-sm.webp 480w, assets/mural-wide.webp 1500w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.muralAfter" alt="" width="1500" height="1125">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="ba__switch">
           <b data-i18n="atelier.baBefore">Skizze</b>
@@ -2040,7 +2161,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       <!-- Kachel 2 — Oreo auf der Waage -->
       <figure class="cell cell--oreo" tabindex="0" role="button" data-anim="cell"
         data-cat="eis" data-lb="assets/oreo-block.webp" data-lb-cap="atelier.cap2" data-lb-all="A, C, F, G">
-        <img src="assets/oreo-block.webp" alt="" loading="lazy" decoding="async" srcset="assets/oreo-block-sm.webp 480w, assets/oreo-block.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/oreo-block.webp" loading="lazy" decoding="async" srcset="assets/oreo-block-sm.webp 480w, assets/oreo-block.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.scale" alt="" width="1100" height="1467">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="plaque">
           <b data-i18n="atelier.badgeWeight">6,75 kg</b>
@@ -2052,7 +2173,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
       <figure class="cell cell--a" tabindex="0" role="button" data-anim="cell"
         data-cat="eis" data-lb="assets/flavor-drachenfrucht.webp" data-lb-cap="atelier.cap3" data-lb-all="">
-        <img src="assets/flavor-drachenfrucht.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-drachenfrucht-sm.webp 480w, assets/flavor-drachenfrucht.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-drachenfrucht.webp" loading="lazy" decoding="async" srcset="assets/flavor-drachenfrucht-sm.webp 480w, assets/flavor-drachenfrucht.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.drachenfrucht" alt="" width="1100" height="1467">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap3">Drachenfrucht – Farbe aus der Frucht</figcaption>
@@ -2060,7 +2181,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
       <figure class="cell cell--b" tabindex="0" role="button" data-anim="cell"
         data-cat="eis" data-lb="assets/flavor-haselnuss.webp" data-lb-cap="atelier.cap4" data-lb-all="G, H">
-        <img src="assets/flavor-haselnuss.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-haselnuss-sm.webp 480w, assets/flavor-haselnuss.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-haselnuss.webp" loading="lazy" decoding="async" srcset="assets/flavor-haselnuss-sm.webp 480w, assets/flavor-haselnuss.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.haselnuss" alt="" width="1100" height="1467">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap4">Haselnuss – geröstet und frisch gemahlen</figcaption>
@@ -2068,7 +2189,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 
       <figure class="cell cell--c" tabindex="0" role="button" data-anim="cell"
         data-cat="eis" data-lb="assets/flavor-blue-smarties.webp" data-lb-cap="atelier.cap5" data-lb-all="A, C, G">
-        <img src="assets/flavor-blue-smarties.webp" alt="" loading="lazy" decoding="async" srcset="assets/flavor-blue-smarties-sm.webp 480w, assets/flavor-blue-smarties.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw">
+        <img src="assets/flavor-blue-smarties.webp" loading="lazy" decoding="async" srcset="assets/flavor-blue-smarties-sm.webp 480w, assets/flavor-blue-smarties.webp 1100w" sizes="(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw" data-i18n-alt="alt.blue" alt="" width="1100" height="1467">
         <span class="cell__shade" aria-hidden="true"></span>
         <span class="cell__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></span>
         <figcaption class="cell__label" data-i18n="atelier.cap5">Blaue Kugel – der Liebling der Kinder</figcaption>
@@ -2172,12 +2293,18 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
       </div>
 
       <!-- Facebook-Seitenplugin. Lädt erst nach Zustimmung, wie die Karte. -->
+      <p class="eyebrow fbfeed__head" data-i18n="visit.fbTitle">Folgt uns</p>
       <div class="fbfeed" id="fbFeed">
         <div class="fbfeed__gate" id="fbGate">
           <p data-i18n="visit.fbConsent">Der Facebook-Beitragsstrom lädt erst, wenn Sie zustimmen. Dabei werden Daten an Meta übertragen.</p>
           <button class="btn btn--ghost" id="fbLoad" data-i18n="visit.fbLoad">Facebook-Beiträge laden</button>
         </div>
+        <div class="fbfeed__fallback" id="fbFallback" hidden>
+          <p data-i18n="visit.fbBlocked">Der Beitragsstrom lässt sich hier nicht anzeigen – viele Browser blockieren Facebook-Inhalte von Haus aus. Sie erreichen unsere Seite aber direkt.</p>
+          <a class="btn btn--gold" data-fb="owner" href="#" target="_blank" rel="noopener noreferrer" data-i18n="visit.fbOpen">Auf Facebook öffnen</a>
+        </div>
       </div>
+      <a class="fbfeed__link" data-fb="owner" href="#" target="_blank" rel="noopener noreferrer" data-i18n="visit.fbOpen">Auf Facebook öffnen</a>
     </div>
 
     <!-- Rechte Spalte: Formular -->
@@ -2225,6 +2352,21 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
 </main>
 
 <!-- ============================================================
+     ABSCHLUSS VOR DER KARTE
+     ============================================================ -->
+<section class="outro" aria-labelledby="outroTitle">
+  <div class="wrap outro__inner">
+    <p class="eyebrow" data-i18n="outro.eyebrow">Bis gleich</p>
+    <h2 class="outro__title" id="outroTitle" data-i18n="outro.title">Der beste Beweis steht in der Vitrine</h2>
+    <p class="outro__lead" data-i18n="outro.lead">Grazer Straße 16, mitten in Feldbach. Täglich von 11:30 bis 19:00 Uhr.</p>
+    <div class="outro__actions">
+      <a class="btn btn--gold" id="routeBtnOutro" href="#" target="_blank" rel="noopener" data-i18n="visit.route">Route planen</a>
+      <a class="btn btn--ghost" href="tel:+436643912045" data-i18n="visit.call">Anrufen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
      ABSCHNITT 7 — KARTE
      ============================================================ -->
 <section class="map" id="karte" aria-label="Karte">
@@ -2244,7 +2386,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.03;letter-sp
     <div class="footer__grid">
 
       <div class="footer__brand">
-        <img src="assets/logo.webp" alt="Gelateria Déjà Vu" width="56" height="56" loading="lazy">
+        <img src="assets/logo.webp" loading="lazy" alt="Gelateria Déjà Vu" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:contain">
         <p data-i18n="footer.tagline">Handgerührtes Eis aus Feldbach. Seit dem ersten Tag in Familienhand.</p>
         <div class="social">
           <a href="#" data-fb="owner" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -2456,6 +2598,31 @@ const I18N = {
 
 /* ---------------------------------------------------------- DEUTSCH */
 de: {
+  'alt.family':'Josip Barbaš mit einem Baby auf dem Arm, daneben der Haushund am Fenster des Lokals',
+  'alt.mascot':'Josip Barbaš neben der bunten Eistüten-Figur vor dem Geschäft',
+  'alt.shopfront':'Gäste vor dem Eingang der Gelateria in der Grazer Straße',
+  'alt.torte':'Dunkelrote Torte mit Buttercreme-Rüschen und goldenen Schleifen',
+  'alt.macarons':'Pinke Macarons und ein herzförmiger Macaron in einer Geschenkschachtel',
+  'alt.cupcakes':'Vier Cupcakes mit rosa Creme, Erdbeere und Zuckerherzen',
+  'alt.dejavu':'Wanne mit Sauerkirscheis, dicht belegt mit ganzen dunklen Kirschen',
+  'alt.kinderbueno':'Helles Nusseis mit dunklen und weißen Schokoladenstreifen',
+  'alt.haselnuss':'Hellbraunes Haselnusseis, bestreut mit gehackten Nüssen',
+  'alt.stracciatella':'Weiße Sahnekugeln, überzogen mit dunkler Schokoladensauce',
+  'alt.oreo':'Hell-dunkel gewelltes Keks-Eis mit ganzen Keksen obenauf',
+  'alt.matcha':'Hellgrünes Matcha-Eis mit dem Schild „Matcha Zen“ in der Vitrine',
+  'alt.schokomint':'Mintgrünes Eis unter dickem Schokoladenüberzug',
+  'alt.drachenfrucht':'Kräftig rosa Drachenfrucht-Sorbet in der Vitrine',
+  'alt.pistazie':'Wanne halb mit Schokoladeneis, halb mit hellgrünem Pistazieneis',
+  'alt.blue':'Hellblaues Eis mit bunten Schokolinsen bestreut',
+  'alt.muralBefore':'Künstler auf einer Leiter beim Vorzeichnen des Wandbilds',
+  'alt.muralAfter':'Fertiges Wandbild: Palmen und Meer in Schwarzweiß mit goldener Eistüte',
+  'alt.scale':'Wanne Oreo-Eis auf der Waage, angezeigt werden 6,75 Kilogramm',
+  'outro.eyebrow':'Bis gleich',
+  'outro.title':'Der beste Beweis steht in der Vitrine',
+  'outro.lead':'Grazer Straße 16, mitten in Feldbach. Täglich von 11:30 bis 19:00 Uhr.',
+  'visit.fbTitle':'Folgt uns',
+  'visit.fbOpen':'Auf Facebook öffnen',
+  'visit.fbBlocked':'Der Beitragsstrom lässt sich hier nicht anzeigen – viele Browser blockieren Facebook-Inhalte von Haus aus. Sie erreichen unsere Seite aber direkt.',
   'nav.prices':'Preise',
   'story.stat2':'Rezepte im Buch','story.ctaFlavors':'Unsere Sorten ansehen',
   'story.bondAria':'Partnerbetrieb in Domašinec auf Facebook öffnen',
@@ -2639,6 +2806,31 @@ de: {
 
 /* ---------------------------------------------------------- ENGLISH */
 en: {
+  'alt.family':'Josip Barbaš holding a baby, the family dog beside him at the shop window',
+  'alt.mascot':'Josip Barbaš next to the colourful ice cream cone figure outside the shop',
+  'alt.shopfront':'Guests in front of the gelateria entrance on Grazer Straße',
+  'alt.torte':'Deep red cake with buttercream ruffles and gold ribbons',
+  'alt.macarons':'Pink macarons and a heart-shaped macaron in a gift box',
+  'alt.cupcakes':'Four cupcakes with pink cream, strawberry and sugar hearts',
+  'alt.dejavu':'Tub of sour cherry ice cream densely covered with whole dark cherries',
+  'alt.kinderbueno':'Pale nut ice cream with dark and white chocolate stripes',
+  'alt.haselnuss':'Light brown hazelnut ice cream scattered with chopped nuts',
+  'alt.stracciatella':'White cream scoops covered in dark chocolate sauce',
+  'alt.oreo':'Light and dark swirled cookie ice cream topped with whole biscuits',
+  'alt.matcha':'Pale green matcha ice cream with a “Matcha Zen” sign in the case',
+  'alt.schokomint':'Mint green ice cream under a thick chocolate coating',
+  'alt.drachenfrucht':'Vivid pink dragon fruit sorbet in the display case',
+  'alt.pistazie':'Tub half chocolate ice cream, half pale green pistachio',
+  'alt.blue':'Light blue ice cream scattered with colourful chocolate beans',
+  'alt.muralBefore':'Artist on a ladder sketching the outline of the mural',
+  'alt.muralAfter':'Finished mural: palms and sea in black and white with a golden cone',
+  'alt.scale':'Tub of Oreo ice cream on the scale, showing 6.75 kilograms',
+  'outro.eyebrow':'See you soon',
+  'outro.title':'The best proof is in the display case',
+  'outro.lead':'Grazer Straße 16, in the centre of Feldbach. Every day from 11:30 to 19:00.',
+  'visit.fbTitle':'Follow us',
+  'visit.fbOpen':'Open on Facebook',
+  'visit.fbBlocked':'The feed cannot be shown here — many browsers block Facebook content by default. You can still reach our page directly.',
   'nav.prices':'Prices',
   'story.stat2':'Recipes in the book','story.ctaFlavors':'See our flavours',
   'story.bondAria':'Open the partner shop in Domašinec on Facebook',
@@ -2822,6 +3014,31 @@ en: {
 
 /* ---------------------------------------------------------- HRVATSKI */
 hr: {
+  'alt.family':'Josip Barbaš drži bebu, uz njega obiteljski pas na prozoru lokala',
+  'alt.mascot':'Josip Barbaš pokraj šarene figure sladoleda ispred lokala',
+  'alt.shopfront':'Gosti pred ulazom u gelateriju u Grazer Straße',
+  'alt.torte':'Tamnocrvena torta s naborima od maslaca i zlatnim mašnama',
+  'alt.macarons':'Ružičasti makaroni i makaron u obliku srca u poklon kutiji',
+  'alt.cupcakes':'Četiri kapkejka s ružičastom kremom, jagodom i šećernim srcima',
+  'alt.dejavu':'Posuda sladoleda od višnje, gusto prekrivena cijelim tamnim višnjama',
+  'alt.kinderbueno':'Svijetli sladoled od lješnjaka s prugama tamne i bijele čokolade',
+  'alt.haselnuss':'Svijetlosmeđi sladoled od lješnjaka posut sjeckanim orasima',
+  'alt.stracciatella':'Bijele kuglice vrhnja prelivene tamnim čokoladnim umakom',
+  'alt.oreo':'Svijetlo-tamno valoviti sladoled s keksima i cijelim keksima na vrhu',
+  'alt.matcha':'Svijetlozeleni matcha sladoled s natpisom „Matcha Zen“ u vitrini',
+  'alt.schokomint':'Mentol zeleni sladoled pod debelim slojem čokolade',
+  'alt.drachenfrucht':'Jarko ružičasti sorbet od zmajevog voća u vitrini',
+  'alt.pistazie':'Posuda pola s čokoladnim, pola sa svijetlozelenim sladoledom od pistacije',
+  'alt.blue':'Svijetloplavi sladoled posut šarenim čokoladnim bombonima',
+  'alt.muralBefore':'Umjetnik na ljestvama skicira obris murala',
+  'alt.muralAfter':'Gotov mural: palme i more u crno-bijelom sa zlatnim kornetom',
+  'alt.scale':'Posuda Oreo sladoleda na vagi, pokazuje 6,75 kilograma',
+  'outro.eyebrow':'Vidimo se',
+  'outro.title':'Najbolji dokaz stoji u vitrini',
+  'outro.lead':'Grazer Straße 16, u središtu Feldbacha. Svaki dan od 11:30 do 19:00.',
+  'visit.fbTitle':'Zapratite nas',
+  'visit.fbOpen':'Otvorite na Facebooku',
+  'visit.fbBlocked':'Objave se ovdje ne mogu prikazati – mnogi preglednici standardno blokiraju Facebook sadržaj. Našu stranicu ipak možete otvoriti izravno.',
   'nav.prices':'Cijene',
   'story.stat2':'Recepata u knjizi','story.ctaFlavors':'Pogledajte naše okuse',
   'story.bondAria':'Otvorite partnerski obrt u Domašincu na Facebooku',
@@ -3553,7 +3770,7 @@ function initSection34Motion(){
 /* ============================================================
    ROUTENLINKS — an einer Stelle gesetzt, überall gültig
    ============================================================ */
-['routeBtn','routeBtnMobile'].forEach(id=>{
+['routeBtn','routeBtnMobile','routeBtnOutro'].forEach(id=>{
   const el = document.getElementById(id);
   if(el) el.href = SITE.mapsLink;
 });
@@ -3601,32 +3818,67 @@ try{
 function loadFacebook(){
   const box  = document.getElementById('fbFeed');
   const gate = document.getElementById('fbGate');
-  if(!box || box.querySelector('iframe')) return;
+  const fail = document.getElementById('fbFallback');
+  if(!box) return;
 
-  // Falls das Plugin die /p/-Adresse nicht auflöst, greift die
-  // numerische Seiten-ID als zweiter Versuch (siehe Hinweis unten).
-  const PAGE_URL = CONFIG_INHABER_FB;
+  // Das Plugin richtet sich nach der Breite, die beim Laden feststeht.
+  // Ein fest eingetragenes width=500 wird auf einem 340-px-Telefon
+  // rechts abgeschnitten. Deshalb messen wir den Platz und geben ihn
+  // mit — Meta erlaubt 180 bis 500 Pixel.
+  const wrapW = Math.round(box.getBoundingClientRect().width) || 340;
+  const w = Math.max(180, Math.min(500, wrapW));
+  // Auf kleinen Displays ist ein 500 Pixel hoher Kasten zu viel.
+  const h = window.innerWidth < 560 ? 420 : 500;
 
   const src = 'https://www.facebook.com/plugins/page.php'
-            + '?href=' + encodeURIComponent(PAGE_URL)
+            + '?href=' + encodeURIComponent(CONFIG_INHABER_FB)
             + '&tabs=timeline'
-            + '&width=500&height=500'
-            + '&small_header=false'
+            + '&width=' + w + '&height=' + h
+            + '&small_header=' + (w < 400)
             + '&adapt_container_width=true'
             + '&hide_cover=false'
-            + '&show_facepile=true'
-            + '&lazy=true';
+            + '&show_facepile=' + (w >= 400);
+
+  const old = box.querySelector('iframe');
+  if(old && old.dataset.w == w && old.dataset.h == h) return;   // nichts zu tun
+  if(old) old.remove();
 
   const frame = document.createElement('iframe');
   frame.src = src;
-  frame.loading = 'lazy';
+  frame.dataset.w = w; frame.dataset.h = h;
+  frame.style.height = h + 'px';
   frame.title = 'Gelateria Déjà Vu auf Facebook';
   frame.setAttribute('scrolling','no');
   frame.setAttribute('frameborder','0');
   frame.setAttribute('allow','clipboard-write; encrypted-media; picture-in-picture; web-share');
+
+  // Viele Telefone blockieren Facebook-Inhalte von Haus aus:
+  // Safari mit "Cross-Sitetracking verhindern", Firefox mit dem
+  // erweiterten Schutz. Dann bleibt ein leerer Kasten stehen.
+  // Kommt innerhalb von fuenf Sekunden keine Rueckmeldung, zeigen
+  // wir stattdessen den direkten Link zur Seite.
+  let done = false;
+  const giveUp = setTimeout(()=>{
+    if(done) return;
+    frame.remove();
+    if(fail) fail.hidden = false;
+  }, 5000);
+  frame.addEventListener('load', ()=>{ done = true; clearTimeout(giveUp); if(fail) fail.hidden = true; });
+  frame.addEventListener('error', ()=>{ clearTimeout(giveUp); frame.remove(); if(fail) fail.hidden = false; });
+
   box.appendChild(frame);
   if(gate) gate.classList.add('is-gone');
 }
+
+// Beim Drehen des Telefons aendert sich die Breite deutlich —
+// das Plugin muss dann mit der neuen Breite neu geladen werden.
+let fbResizeTimer;
+window.addEventListener('resize', ()=>{
+  const box = document.getElementById('fbFeed');
+  if(!box || !box.querySelector('iframe')) return;
+  clearTimeout(fbResizeTimer);
+  fbResizeTimer = setTimeout(loadFacebook, 500);
+}, {passive:true});
 
 document.getElementById('fbLoad')?.addEventListener('click', ()=>{
   loadFacebook();
@@ -3888,6 +4140,8 @@ function initRotatingTiles(){
       // Telefone laden die 480-px-Fassung, Desktops die grosse.
       im.srcset = src.replace('.webp','-sm.webp') + ' 480w, ' + src + ' 1000w';
       im.sizes  = '(max-width:640px) 46vw, (max-width:1023px) 45vw, 33vw';
+      // Bildunterschrift beschreibt die Kachel bereits — kein doppelter Text.
+      im.width = 1000; im.height = 1333;
       if(i > 0) im.loading = 'lazy';
       if(i === 0) im.classList.add('is-on');
       tile.prepend(im);

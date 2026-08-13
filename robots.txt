@@ -1,0 +1,11 @@
+# Gelateria Déjà Vu, Grazer Straße 16, 8330 Feldbach
+# https://nebojsavukic.github.io/galaterija/
+
+User-agent: *
+Allow: /
+
+# Bilder ausdruecklich freigeben — sie sind der wichtigste Inhalt.
+User-agent: Googlebot-Image
+Allow: /galaterija/assets/
+
+Sitemap: https://nebojsavukic.github.io/galaterija/sitemap.xml

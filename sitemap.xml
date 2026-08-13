@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Gelateria Déjà Vu, Grazer Straße 16, 8330 Feldbach
+  https://nebojsavukic.github.io/galaterija/
+
+  Die Seite besteht aus einem einzigen Dokument; die Sprache wird im
+  Browser umgeschaltet. Deshalb steht hier genau eine URL.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://nebojsavukic.github.io/galaterija/</loc>
+    <lastmod>2026-08-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/hero-sign-night.webp</image:loc>
+      <image:title>Gelateria Déjà Vu, beleuchtetes Schild bei Nacht</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/vitrine-morning.webp</image:loc>
+      <image:title>Die Eisvitrine am Vormittag, kurz nach dem Befüllen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/flavor-dejavu.webp</image:loc>
+      <image:title>Sorte Déjà Vu, Sauerkirsche mit ganzen Früchten</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/flavor-kinderbueno.webp</image:loc>
+      <image:title>Sorte Kinder Bueno</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/flavor-haselnuss.webp</image:loc>
+      <image:title>Sorte Haselnuss, geröstet und frisch gemahlen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/flavor-stracciatella.webp</image:loc>
+      <image:title>Sorte Stracciatella</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/flavor-matcha.webp</image:loc>
+      <image:title>Sorte Matcha Zen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/friday-torte.webp</image:loc>
+      <image:title>Freitagstorte von Tortenwerk.at</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/friday-macarons.webp</image:loc>
+      <image:title>Macarons von Tortenwerk.at</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/mural-wide.webp</image:loc>
+      <image:title>Handgemaltes Wandbild im Gastraum</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nebojsavukic.github.io/galaterija/assets/family-window.webp</image:loc>
+      <image:title>Josip Barbaš mit Familie im Lokal</image:title>
+    </image:image>
+  </url>
+
+</urlset>
